@@ -1,0 +1,159 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", "Outfit", system-ui, sans-serif;
+  --font-serif: "Fraunces", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", "Outfit", system-ui, sans-serif;
+
+  /* Executive Corporate Slate Palette */
+  --color-ink: #0f172a;        /* Deep Midnight Slate */
+  --color-ink-soft: #334155;   /* Slate 700 */
+  --color-muted: #64748b;      /* Slate 500 */
+  --color-cream: #f8fafc;      /* Clean Architectural Slate 50 */
+  --color-paper: #ffffff;      /* Pure Crisp White */
+  --color-sand: #f1f5f9;       /* Slate 100 */
+  --color-line: #e2e8f0;       /* Hairline Slate 200 */
+
+  /* Executive Brand Accents */
+  --color-brand-navy: #0f172a;
+  --color-brand-blue: #1d4ed8;
+  --color-brand-cobalt: #2563eb;
+
+  --color-clay: #1d4ed8;
+  --color-clay-deep: #1e40af;
+  --color-moss: #0f172a;
+  --color-moss-mid: #1e293b;
+
+  /* Named in px so they stay put when the root font size changes. */
+  --breakpoint-3xl: 1920px;
+  --breakpoint-4xl: 2560px;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem;
+}
+
+/* The page shell is max-w-7xl (80rem). Widen it on large monitors so a
+   2560px display is not a narrow column in the middle of the screen.
+   Widths are in px so they stay stable if the root font size changes. */
+@media (min-width: 1600px) {
+  :root {
+    --container-7xl: 1440px;
+  }
+}
+
+@media (min-width: 1920px) {
+  :root {
+    --container-7xl: 1720px;
+  }
+}
+
+@media (min-width: 2560px) {
+  :root {
+    --container-7xl: 2240px;
+    --container-5xl: 72rem;
+    --container-4xl: 64rem;
+    --container-3xl: 56rem;
+    --container-2xl: 48rem;
+  }
+
+  html {
+    font-size: 18px;
+  }
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-cream);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: #0f172a;
+  color: #ffffff;
+}
+
+:focus-visible {
+  outline: 2px solid #0f172a;
+  outline-offset: 3px;
+}
+
+/* Executive Text Gradient */
+.text-gradient {
+  background: linear-gradient(135deg, #0f172a 20%, #1e3a8a 60%, #1d4ed8 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.text-gradient-light {
+  background: linear-gradient(135deg, #ffffff 40%, #cbd5e1 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Subtle card elevation */
+.card-hover-glow {
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.card-hover-glow:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px -8px rgba(15, 23, 42, 0.08), 0 4px 8px -4px rgba(15, 23, 42, 0.04);
+}
+
+/* Marquee infinite animation with edge fade */
+@keyframes marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 32s linear infinite;
+  will-change: transform;
+}
+
+.marquee-mask {
+  mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.rise {
+  animation: rise 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.rise-delay {
+  animation-delay: 0.12s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .marquee-track,
+  .rise,
+  .rise-delay {
+    animation: none;
+  }
+}
