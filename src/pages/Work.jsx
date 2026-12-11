@@ -6,29 +6,51 @@ const projects = [
   ...clients.map((client) => ({
     key: client.name,
     type: "image",
-    category: client.industry,
+    serviceIds: client.serviceIds ?? [],
     image: client.image,
     alt: client.imageAlt,
   })),
   ...films.map((film) => ({
     key: film.id,
     type: "video",
-    category: "Films",
+    serviceIds: [],
     image: film.image,
     alt: film.title,
     href: `https://www.instagram.com/reel/${film.id}/`,
   })),
 ]
 
-const categories = ["All", ...new Set(projects.map((project) => project.category))]
+const filters = [
+  { id: "all", label: "All" },
+  { id: "branding-identity", label: "Branding", serviceIds: ["branding"] },
+  {
+    id: "digital-performance-marketing",
+    label: "Marketing",
+    serviceIds: ["digital-marketing", "performance"],
+  },
+  { id: "graphic-design-creative", label: "Design", serviceIds: ["graphic-design"] },
+  { id: "content-writing-strategy", label: "Content", serviceIds: ["content-writing"] },
+  {
+    id: "website-development-ui-ux",
+    label: "Development",
+    serviceIds: ["websites", "ui-ux"],
+  },
+  { id: "collateral-advertising", label: "Advertising", serviceIds: ["collateral"] },
+  { id: "film-video-production", label: "Production", projectType: "video" },
+]
 
 export default function Work() {
   usePageTitle("Selected Work & Client Case Studies · Mindfull Creative Studio")
-  const [activeCategory, setActiveCategory] = useState("All")
+  const [activeFilter, setActiveFilter] = useState("all")
+  const selectedFilter = filters.find((filter) => filter.id === activeFilter)
   const visibleProjects =
-    activeCategory === "All"
+    selectedFilter.id === "all"
       ? projects
-      : projects.filter((project) => project.category === activeCategory)
+      : selectedFilter.projectType
+        ? projects.filter((project) => project.type === selectedFilter.projectType)
+        : projects.filter((project) =>
+            selectedFilter.serviceIds.some((serviceId) => project.serviceIds.includes(serviceId)),
+          )
 
   return (
     <div className="overflow-hidden bg-[#fffdf8]">
@@ -48,28 +70,32 @@ export default function Work() {
 
       <section className="mx-auto max-w-[1500px] px-5 py-12 sm:px-8 md:py-16" aria-label="Portfolio projects">
         <div className="mb-10 flex gap-6 overflow-x-auto border-b border-[#ded9ce] pb-3" role="group" aria-label="Filter projects">
-          {categories.map((category) => {
-            const isActive = category === activeCategory
+          {filters.map((filter) => {
+            const isActive = filter.id === activeFilter
             return (
               <button
-                key={category}
+                key={filter.id}
                 type="button"
                 aria-pressed={isActive}
-                onClick={() => setActiveCategory(category)}
+                onClick={() => setActiveFilter(filter.id)}
                 className={`shrink-0 border-b-2 px-0 py-2 text-xs font-extrabold uppercase tracking-[0.1em] transition-colors ${
                   isActive
                     ? "border-[#ed6647] text-[#ed6647]"
                     : "border-transparent text-[#17172d] hover:border-[#ed6647]/50 hover:text-[#ed6647]"
                 }`}
               >
-                {category}
+                {filter.label}
               </button>
             )
           })}
         </div>
 
         <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3 xl:grid-cols-4" aria-live="polite">
-          {visibleProjects.map((project) => {
+          {visibleProjects.length === 0 ? (
+            <p className="col-span-full py-12 text-center text-sm text-[#74738a]" role="status">
+              No projects are currently tagged under this service.
+            </p>
+          ) : visibleProjects.map((project) => {
             const artwork = (
               <div className="group relative aspect-square overflow-hidden bg-[#eeeae1]">
                 <img
@@ -108,7 +134,7 @@ export default function Work() {
         </div>
 
         <p className="mt-10 text-center text-xs leading-relaxed text-[#74738a]">
-          Photography represents project creative directions and campaigns produced or managed with our partner brands.
+          Service filters show only work explicitly tagged to that service. Photography represents project creative directions and campaigns produced or managed with our partner brands.
         </p>
       </section>
     </div>

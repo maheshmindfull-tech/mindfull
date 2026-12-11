@@ -364,6 +364,7 @@ export const clients = [
     industry: "Food & lifestyle",
     summary:
       "A healthy-living brand. Mindfull created a natural, sustainable, and premium identity — from the logo through to the way the brand shows up in the world.",
+    serviceIds: ["branding"],
     support: "Branding, logo, and brand applications.",
     logo: "/clients/organic-fork.svg",
     image: "/images/food.jpg",
