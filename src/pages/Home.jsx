@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react"
 import { Link } from "react-router-dom"
 import Films from "../components/Films"
-import { clients, gallery, process, services, stats, studio } from "../data/site"
+import { clientLogos, clients, gallery, process, services, stats, studio } from "../data/site"
 import usePageTitle from "../hooks/usePageTitle"
 
 export default function Home() {
@@ -211,19 +211,23 @@ export default function Home() {
       {/* Client Logos Marquee (Continuously moving, positioned after Core Capabilities) */}
       <section className="overflow-hidden border-y border-slate-200 bg-white py-12" aria-label="Trusted Clients">
         <p className="mb-8 text-center text-xs font-bold uppercase tracking-[0.25em] text-slate-400">
-          Trusted by Industry Leaders Across Pune & Maharashtra
+          Trusted by Brands Across Industries
         </p>
         <div className="marquee-mask overflow-hidden">
           <div className="marquee-track flex w-max items-center">
             {[0, 1].map((copy) => (
               <ul key={copy} className="flex items-center gap-6 pr-6">
-                {[...clients, ...clients].map((client, idx) => (
+                {[...clientLogos, ...clientLogos].map((client, idx) => (
                   <li key={`${copy}-${client.name}-${idx}`}>
-                    <div className="flex h-22 w-56 items-center justify-center rounded-2xl border border-slate-200 bg-white px-6 py-3 shadow-xs transition-all duration-200 hover:border-slate-400">
+                    <div
+                      className={`flex h-22 w-56 items-center justify-center rounded-2xl border px-6 py-3 shadow-xs transition-all duration-200 hover:border-slate-400 ${
+                        client.darkSurface ? "border-[#17172d] bg-[#17172d]" : "border-slate-200 bg-white"
+                      }`}
+                    >
                       <img
                         src={client.logo}
                         alt={`${client.name} logo`}
-                        className="max-h-12 max-w-full object-contain"
+                        className={`${client.largeDisplay ? "max-h-16" : "max-h-12"} max-w-full object-contain`}
                       />
                     </div>
                   </li>

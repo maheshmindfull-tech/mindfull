@@ -384,6 +384,84 @@ export const clients = [
   },
 ]
 
+export const clientLogos = [
+  ...clients.map(({ name, logo }) => ({ name, logo })),
+  { name: "KK Maples Charholi", logo: "/clients/kk-maples.webp" },
+  { name: "SilveRise", logo: "/clients/silverise.webp", darkSurface: true },
+  { name: "Radhe Group", logo: "/clients/radhe-group.png", largeDisplay: true },
+  { name: "TLWC Canada", logo: "/clients/tlwc-canada.png" },
+]
+
+const industryLabels = {
+  "Real estate": "Real Estate & Development",
+  Construction: "Real Estate & Development",
+  "Food & lifestyle": "Food & Lifestyle",
+  "Senior living & wellness": "Senior Living & Wellness",
+}
+
+const industryClients = [
+  ...clients.map(({ name, url, industry, summary }) => ({
+    name,
+    url,
+    industry: industryLabels[industry] ?? industry,
+    summary,
+  })),
+  {
+    name: "KK Maples Charholi",
+    url: "https://kkmaple-charholi.com/",
+    industry: "Real Estate & Development",
+    summary: "Premium 2 and 3 BHK homes in Charholi, planned for contemporary family living.",
+  },
+  {
+    name: "SilveRise",
+    url: "https://silverise.in/",
+    industry: "Real Estate & Development",
+    summary: "Residential, commercial, hospitality, sports, and warehousing developments.",
+  },
+  {
+    name: "Radhe Group",
+    url: "https://www.radhedevelopers.in/",
+    industry: "Real Estate & Development",
+    summary: "Residential and commercial spaces in Pune, built around quality and lasting value.",
+  },
+  {
+    name: "TLWC Canada",
+    url: "https://tlwccanada.ca/",
+    industry: "Beauty, Salon & Medspa",
+    summary: "Salon and medspa services across hair, skin, and aesthetic treatments.",
+  },
+]
+
+export const industryGroups = [
+  {
+    id: "real-estate-development",
+    title: "Real Estate & Development",
+    description:
+      "Residential, commercial, and mixed-use developments—from family homes to retail, hospitality, and warehousing.",
+  },
+  {
+    id: "food-lifestyle",
+    title: "Food & Lifestyle",
+    description:
+      "Consumer brands built around food, wellbeing, and the everyday experiences people value.",
+  },
+  {
+    id: "senior-living-wellness",
+    title: "Senior Living & Wellness",
+    description:
+      "Communities and services focused on active aging, assisted care, and wellbeing.",
+  },
+  {
+    id: "beauty-medspa",
+    title: "Beauty, Salon & Medspa",
+    description:
+      "Hair, skin, and aesthetic services shaped around personalized care and confident client experiences.",
+  },
+].map((industry) => ({
+  ...industry,
+  clients: industryClients.filter((client) => client.industry === industry.title),
+}))
+
 export const gallery = [
   { src: "/images/design.jpg", alt: "A designer sketching a website layout on a tablet" },
   { src: "/images/campaign.jpg", alt: "A designer working with colour swatches and a drawing tablet" },
@@ -454,14 +532,7 @@ export const beliefs = [
   },
 ]
 
-export const industries = [
-  "Real estate",
-  "Construction",
-  "Consumer brands",
-  "Food & lifestyle",
-  "Local businesses",
-  "Professional services",
-]
+export const industries = industryGroups.map(({ title }) => title)
 
 export const openings = [
   {
