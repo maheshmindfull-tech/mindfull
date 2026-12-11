@@ -22,16 +22,16 @@ const socialLinks = [
 
 export default function Footer() {
   return (
-    <footer className="relative bg-slate-50 text-slate-600 border-t border-slate-200">
+    <footer className="relative border-t border-[#ded9ce] bg-[#17172d] text-[#c9c8d4]">
       {/* Top Banner */}
-      <div className="border-b border-slate-200/80 bg-white/60">
+      <div className="border-b border-white/10 bg-[#20203a]">
         <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 px-5 py-12 sm:px-8 md:flex-row md:items-center">
           <div>
             <span className="inline-flex items-center gap-2 rounded-[10px] border border-slate-200 bg-white px-3 py-1 text-xs font-semibold uppercase tracking-widest text-slate-700 shadow-2xs">
               <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
               Let’s Connect
             </span>
-            <h2 className="mt-3 font-display text-3xl font-extrabold tracking-tight text-slate-900 md:text-4xl">
+            <h2 className="mt-3 font-serif text-4xl font-semibold tracking-tight text-white md:text-5xl">
               Have a project in mind?
             </h2>
           </div>
@@ -62,7 +62,7 @@ export default function Footer() {
             <Link to="/" aria-label="Mindfull Creative Studio">
               <Logo />
             </Link>
-            <p className="mt-6 max-w-sm text-sm leading-relaxed text-slate-600">
+            <p className="mt-6 max-w-sm text-sm leading-relaxed text-[#aaaabc]">
               {studio.tagline} We build brand identities, digital experiences, and performance campaigns that deliver tangible commercial results.
             </p>
             <ul className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
@@ -72,7 +72,7 @@ export default function Footer() {
                     href={item.href}
                     target="_blank"
                     rel="noreferrer"
-                    className="font-medium text-slate-600 transition-colors hover:text-slate-950"
+                    className="font-medium text-[#aaaabc] transition-colors hover:text-white"
                   >
                     {item.label}
                   </a>
@@ -83,11 +83,11 @@ export default function Footer() {
 
           {/* Navigation Column */}
           <div className="md:col-span-2">
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-slate-900">Company</p>
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-white">Company</p>
             <ul className="mt-4 space-y-2.5 text-sm">
               {companyLinks.map((item) => (
                 <li key={item.to}>
-                  <Link to={item.to} className="font-medium text-slate-600 transition-colors hover:text-slate-950">
+                  <Link to={item.to} className="font-medium text-[#aaaabc] transition-colors hover:text-white">
                     {item.label}
                   </Link>
                 </li>
@@ -97,11 +97,11 @@ export default function Footer() {
 
           {/* Services Column */}
           <div className="md:col-span-2">
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-slate-900">Services</p>
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-white">Services</p>
             <ul className="mt-4 space-y-2.5 text-sm">
               {services.map((service) => (
                 <li key={service.id}>
-                  <Link to={`/services/${service.id}`} className="text-slate-600 transition-colors hover:text-slate-950 font-medium">
+                  <Link to={`/services/${service.id}`} className="font-medium text-[#aaaabc] transition-colors hover:text-white">
                     {service.title}
                   </Link>
                 </li>
@@ -111,12 +111,12 @@ export default function Footer() {
 
           {/* Studio Address Column */}
           <div className="md:col-span-3">
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-slate-900">Pune office</p>
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-white">Pune office</p>
             <a
               href={mapUrl}
               target="_blank"
               rel="noreferrer"
-              className="mt-4 block text-sm leading-relaxed text-slate-600 not-italic transition-colors hover:text-slate-950"
+              className="mt-4 block text-sm leading-relaxed text-[#aaaabc] not-italic transition-colors hover:text-white"
             >
               {studio.addressLines.map((line) => (
                 <span key={line} className="block">
@@ -128,7 +128,7 @@ export default function Footer() {
               <a href={`tel:${studio.phoneTel}`} className="block font-semibold text-slate-900 hover:text-black">
                 {studio.phoneDisplay}
               </a>
-              <a href={`mailto:${studio.email}`} className="block text-slate-600 hover:text-slate-950">
+              <a href={`mailto:${studio.email}`} className="block text-[#aaaabc] hover:text-white">
                 {studio.email}
               </a>
             </div>
@@ -137,11 +137,11 @@ export default function Footer() {
       </div>
 
       {/* Bottom Bar */}
-      <div className="border-t border-slate-200/90 bg-white/70">
-        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-5 py-6 text-xs text-slate-500 sm:flex-row sm:px-8">
+      <div className="border-t border-white/10 bg-[#13132a]">
+        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-5 py-6 text-xs text-[#85859a] sm:flex-row sm:px-8">
           <p>© {year} Mindfull Creative Studio LLP. All rights reserved.</p>
           <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
-            <Link to="/privacy" className="font-medium text-slate-600 transition-colors hover:text-slate-950">
+            <Link to="/privacy" className="font-medium text-[#aaaabc] transition-colors hover:text-white">
               Privacy policy
             </Link>
             <Link to="/contact" className="inline-flex items-center gap-1.5 font-medium text-emerald-700 transition-colors hover:text-emerald-800">

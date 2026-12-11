@@ -6,7 +6,7 @@ import ScrollToTop from "./ScrollToTop"
 
 export default function Layout() {
   return (
-    <div className="flex min-h-screen flex-col bg-slate-50/50 text-slate-900 antialiased selection:bg-slate-900 selection:text-white">
+    <div className="flex min-h-screen flex-col bg-[#f7f5ef] text-[#17172d] antialiased selection:bg-[#17172d] selection:text-white">
       <a
         href="#main"
         className="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-50 focus:rounded-md focus:bg-slate-900 focus:px-4 focus:py-2 focus:text-white focus:shadow-md"

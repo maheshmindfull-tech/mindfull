@@ -1,13 +1,26 @@
 import { Link, Navigate, useParams } from "react-router-dom"
 import PageHeader from "../components/PageHeader"
-import { services, studio } from "../data/site"
+import { clients, films, services, studio } from "../data/site"
 import usePageTitle from "../hooks/usePageTitle"
 
 export default function ServiceDetail() {
   const { serviceId } = useParams()
   const service = services.find((item) => item.id === serviceId)
-  const others = services.filter((item) => item.id !== serviceId)
-
+  const workItems = [
+    ...clients.map((client) => ({
+      key: client.name,
+      kind: "image",
+      src: client.image,
+      alt: client.imageAlt,
+    })),
+    ...films.map((film) => ({
+      key: film.id,
+      kind: "video",
+      src: film.image,
+      alt: film.title,
+      href: `https://www.instagram.com/reel/${film.id}/`,
+    })),
+  ]
   usePageTitle(
     service
       ? `${service.title} · Mindfull Creative Studio`
@@ -159,29 +172,67 @@ export default function ServiceDetail() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-7xl px-5 py-16 sm:px-8 md:py-24">
-        <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-          <h2 className="font-display text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
-            Other services
-          </h2>
-          <Link to="/services" className="text-sm font-semibold text-slate-700 hover:text-slate-950">
-            View all services
-          </Link>
+      <section className="border-t border-[#ded9ce] bg-[#f7f5ef] py-20 md:py-28" aria-labelledby="selected-work-heading">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8">
+          <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+            <div>
+              <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#74738a]">From the studio</p>
+              <h2 id="selected-work-heading" className="mt-4 max-w-3xl text-4xl font-black leading-[0.95] tracking-[-0.05em] text-[#17172d] sm:text-5xl md:text-6xl">
+                Selected studio <span className="font-serif font-semibold italic">work.</span>
+              </h2>
+              <p className="mt-4 max-w-2xl text-sm leading-relaxed text-[#74738a] sm:text-base">
+                A glimpse of our wider studio collaborations and published films. These projects are not presented as case studies for {service.title}.
+              </p>
+            </div>
+            <Link
+              to="/work"
+              className="group inline-flex w-fit items-center gap-3 border-b border-[#17172d] pb-2 text-sm font-bold text-[#17172d]"
+            >
+              Explore all work <span className="transition-transform group-hover:translate-x-1">↗</span>
+            </Link>
+          </div>
+
+          <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {workItems.map((item) => {
+              const artwork = (
+                <div className="group relative aspect-[4/3] overflow-hidden bg-[#17172d]">
+                  <img
+                    src={item.src}
+                    alt={item.alt}
+                    className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                    loading="lazy"
+                  />
+                  {item.kind === "video" && (
+                    <span className="absolute inset-0 flex items-center justify-center" aria-hidden="true">
+                      <span className="flex h-14 w-14 items-center justify-center rounded-full bg-white/90 text-[#17172d] shadow-lg transition-transform group-hover:scale-110">
+                        <svg className="ml-1 h-6 w-6" viewBox="0 0 24 24" fill="currentColor">
+                          <path d="M8 5v14l11-7z" />
+                        </svg>
+                      </span>
+                    </span>
+                  )}
+                </div>
+              )
+
+              return item.kind === "video" ? (
+                <a
+                  key={item.key}
+                  href={item.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={`Watch ${item.alt} on Instagram`}
+                  className="block overflow-hidden border border-[#ded9ce] bg-[#fffdf8]"
+                >
+                  {artwork}
+                </a>
+              ) : (
+                <div key={item.key} className="overflow-hidden border border-[#ded9ce] bg-[#fffdf8]">
+                  {artwork}
+                </div>
+              )
+            })}
+          </div>
         </div>
-        <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {others.map((item) => (
-            <li key={item.id}>
-              <Link
-                to={`/services/${item.id}`}
-                className="card-hover-glow flex h-full flex-col rounded-3xl border border-slate-200 bg-white p-6 shadow-xs"
-              >
-                <span className="font-display text-sm font-bold tracking-widest text-slate-400">{item.index}</span>
-                <span className="mt-4 font-display text-lg font-bold tracking-tight text-slate-900">{item.title}</span>
-                <span className="mt-2 text-sm leading-relaxed text-slate-500">{item.summary}</span>
-              </Link>
-            </li>
-          ))}
-        </ul>
       </section>
     </div>
   )

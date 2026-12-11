@@ -1,93 +1,116 @@
-import PageHeader from "../components/PageHeader"
-import Films from "../components/Films"
-import { clients } from "../data/site"
+import { useState } from "react"
+import { clients, films } from "../data/site"
 import usePageTitle from "../hooks/usePageTitle"
+
+const projects = [
+  ...clients.map((client) => ({
+    key: client.name,
+    type: "image",
+    category: client.industry,
+    image: client.image,
+    alt: client.imageAlt,
+  })),
+  ...films.map((film) => ({
+    key: film.id,
+    type: "video",
+    category: "Films",
+    image: film.image,
+    alt: film.title,
+    href: `https://www.instagram.com/reel/${film.id}/`,
+  })),
+]
+
+const categories = ["All", ...new Set(projects.map((project) => project.category))]
 
 export default function Work() {
   usePageTitle("Selected Work & Client Case Studies · Mindfull Creative Studio")
+  const [activeCategory, setActiveCategory] = useState("All")
+  const visibleProjects =
+    activeCategory === "All"
+      ? projects
+      : projects.filter((project) => project.category === activeCategory)
 
   return (
-    <div className="overflow-hidden">
-      <PageHeader
-        eyebrow="Portfolio & Clients"
-        title="Work that commands attention and drives results."
-      >
-        Swastik Realty Group, Nexus, and Uday Construction are among the prominent partners Mindfull collaborates with, alongside consumer ventures like The Organic Fork. Here is a curated look at select partnerships across Pune and Maharashtra.
-      </PageHeader>
+    <div className="overflow-hidden bg-[#fffdf8]">
+      <header className="border-b border-[#ded9ce] bg-white">
+        <div className="mx-auto grid max-w-7xl gap-8 px-5 py-16 sm:px-8 md:grid-cols-2 md:items-center md:gap-16 md:py-24">
+          <div>
+            <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#74738a]">Mindfull / Selected work</p>
+            <h1 className="mt-5 max-w-xl text-6xl font-black leading-[0.88] tracking-[-0.06em] text-[#17172d] sm:text-7xl md:text-8xl">
+              Work that <span className="font-serif font-semibold italic">moves.</span>
+            </h1>
+          </div>
+          <p className="max-w-xl text-lg leading-relaxed text-[#626174] md:justify-self-end md:text-xl">
+            A collection of client collaborations and studio films—made to catch the eye, tell a story, and stay with you.
+          </p>
+        </div>
+      </header>
 
-      <section className="mx-auto max-w-7xl px-5 py-16 sm:px-8 md:py-24">
-        <div className="space-y-16">
-          {clients.map((client, index) => (
-            <article
-              key={client.name}
-              className="card-hover-glow overflow-hidden rounded-3xl border border-slate-200 bg-white p-8 sm:p-10 shadow-xs"
-            >
-              <div className="grid items-center gap-10 lg:grid-cols-12">
-                {/* Visual Imagery */}
-                <div className="relative aspect-[16/10] overflow-hidden rounded-2xl bg-slate-900 lg:col-span-5 shadow-inner">
-                  <img
-                    src={client.image}
-                    alt={client.imageAlt}
-                    className="h-full w-full object-cover transition-transform duration-500 hover:scale-105"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-transparent" />
-                  <span className="absolute top-4 left-4 rounded-[10px] bg-slate-950/80 px-3 py-1 text-xs font-semibold tracking-wide text-white backdrop-blur-md">
-                    0{index + 1}
-                  </span>
-                  <span className="absolute top-4 right-4 rounded-[10px] bg-slate-950/80 px-3 py-1 text-xs font-semibold tracking-wide text-white backdrop-blur-md">
-                    {client.industry}
-                  </span>
-                </div>
-
-                {/* Content details */}
-                <div className="lg:col-span-7">
-                  <div className="mb-6 flex h-16 w-44 items-center justify-center rounded-xl p-3 shadow-xs border border-slate-200 bg-white">
-                    <img
-                      src={client.logo}
-                      alt={`${client.name} logo`}
-                      className="max-h-10 max-w-full object-contain"
-                    />
-                  </div>
-
-                  <h2 className="font-display text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
-                    {client.name}
-                  </h2>
-                  <p className="mt-2 text-xs font-bold uppercase tracking-widest text-slate-500">
-                    {client.place} · {client.support}
-                  </p>
-
-                  <p className="mt-4 text-base leading-relaxed text-slate-600 sm:text-lg">
-                    {client.summary}
-                  </p>
-
-                  <div className="mt-6 flex flex-wrap items-center gap-4 border-t border-slate-100 pt-6">
-                    {client.url ? (
-                      <a
-                        href={client.url}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="inline-flex items-center rounded-[10px] bg-slate-900 px-5 py-2.5 text-sm font-semibold text-white shadow-xs hover:bg-slate-800 transition-colors"
-                      >
-                        <span>Visit Website</span>
-                      </a>
-                    ) : (
-                      <span className="inline-flex items-center rounded-[10px] bg-slate-100 px-4 py-2 text-xs font-semibold text-slate-700">
-                        Brand Identity & Marketing Systems
-                      </span>
-                    )}
-                  </div>
-                </div>
-              </div>
-            </article>
-          ))}
+      <section className="mx-auto max-w-[1500px] px-5 py-12 sm:px-8 md:py-16" aria-label="Portfolio projects">
+        <div className="mb-10 flex gap-6 overflow-x-auto border-b border-[#ded9ce] pb-3" role="group" aria-label="Filter projects">
+          {categories.map((category) => {
+            const isActive = category === activeCategory
+            return (
+              <button
+                key={category}
+                type="button"
+                aria-pressed={isActive}
+                onClick={() => setActiveCategory(category)}
+                className={`shrink-0 border-b-2 px-0 py-2 text-xs font-extrabold uppercase tracking-[0.1em] transition-colors ${
+                  isActive
+                    ? "border-[#ed6647] text-[#ed6647]"
+                    : "border-transparent text-[#17172d] hover:border-[#ed6647]/50 hover:text-[#ed6647]"
+                }`}
+              >
+                {category}
+              </button>
+            )
+          })}
         </div>
 
-        <p className="mt-16 text-center text-sm text-slate-400">
-          Photographs represent project creative directions and campaigns produced or managed with our partner brands.
+        <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3 xl:grid-cols-4" aria-live="polite">
+          {visibleProjects.map((project) => {
+            const artwork = (
+              <div className="group relative aspect-square overflow-hidden bg-[#eeeae1]">
+                <img
+                  src={project.image}
+                  alt={project.alt}
+                  loading="lazy"
+                  className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
+                />
+                {project.type === "video" && (
+                  <span className="absolute inset-0 flex items-center justify-center" aria-hidden="true">
+                    <span className="flex h-12 w-12 items-center justify-center rounded-full bg-white/90 text-[#17172d] shadow-lg transition-transform group-hover:scale-110 sm:h-14 sm:w-14">
+                      <svg className="ml-1 h-5 w-5 sm:h-6 sm:w-6" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M8 5v14l11-7z" />
+                      </svg>
+                    </span>
+                  </span>
+                )}
+              </div>
+            )
+
+            return project.type === "video" ? (
+              <a
+                key={project.key}
+                href={project.href}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={`Watch ${project.alt} on Instagram`}
+                className="block"
+              >
+                {artwork}
+              </a>
+            ) : (
+              <div key={project.key}>{artwork}</div>
+            )
+          })}
+        </div>
+
+        <p className="mt-10 text-center text-xs leading-relaxed text-[#74738a]">
+          Photography represents project creative directions and campaigns produced or managed with our partner brands.
         </p>
       </section>
-
-      <Films />
     </div>
   )
 }

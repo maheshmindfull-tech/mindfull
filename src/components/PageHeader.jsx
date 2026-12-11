@@ -1,14 +1,14 @@
 export default function PageHeader({ eyebrow, title, children }) {
   return (
-    <header className="relative border-b border-slate-200 bg-white py-16 md:py-24">
+    <header className="studio-hero studio-grid relative border-b border-[#ded9ce] py-16 md:py-24">
       <div className="relative mx-auto max-w-7xl px-5 sm:px-8">
         {eyebrow && (
-          <span className="inline-flex items-center gap-2 rounded-[10px] border border-slate-200 bg-slate-100 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-slate-700">
-            <span className="h-1.5 w-1.5 rounded-full bg-slate-700" />
+          <span className="eyebrow-pill inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs font-bold uppercase tracking-[0.16em] text-[#17172d]">
+            <span className="h-2 w-2 rounded-full bg-[#17172d]" />
             {eyebrow}
           </span>
         )}
-        <h1 className="mt-5 max-w-4xl font-display text-4xl font-extrabold tracking-tight text-slate-900 sm:text-5xl md:text-6xl md:leading-[1.1]">
+        <h1 className="mt-6 max-w-5xl font-serif text-5xl leading-[0.98] font-semibold tracking-[-0.04em] text-[#17172d] sm:text-6xl md:text-7xl">
           {title}
         </h1>
         {children ? (
