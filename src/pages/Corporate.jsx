@@ -286,14 +286,6 @@ export default function Corporate() {
     setShowEnquiryModal(true)
   }
 
-  const handleOpenCustomizer = (item) => {
-    if (item) setSelectedItem(item)
-    setShowCustomizer(true)
-    setTimeout(() => {
-      customizerRef.current?.scrollIntoView({ behavior: "smooth", block: "start" })
-    }, 50)
-  }
-
   const handleLogoUpload = (e) => {
     const file = e.target.files?.[0]
     if (!file) return
@@ -533,26 +525,16 @@ export default function Corporate() {
                     </div>
                   </div>
 
-                  <div className="flex gap-2 border-t border-[#ded9ce] p-3">
+                  <div className="border-t border-[#ded9ce] p-3">
                     <button
                       type="button"
                       onClick={(e) => {
                         e.stopPropagation()
                         handleSelectForEnquiry(item)
                       }}
-                      className="flex-1 rounded-full bg-[#17172d] px-2.5 py-1.5 text-[10px] font-bold uppercase tracking-wider text-white transition-colors hover:bg-[#2d2d44]"
+                      className="w-full rounded-full bg-[#17172d] px-3 py-2 text-[10px] font-bold uppercase tracking-wider text-white transition-colors hover:bg-[#2d2d44]"
                     >
                       Select Design
-                    </button>
-                    <button
-                      type="button"
-                      onClick={(e) => {
-                        e.stopPropagation()
-                        handleOpenCustomizer(item)
-                      }}
-                      className="rounded-full border border-[#17172d] px-2.5 py-1.5 text-[10px] font-bold uppercase tracking-wider text-[#17172d] transition-colors hover:bg-[#f7f5ef]"
-                    >
-                      Customize
                     </button>
                   </div>
                 </article>
