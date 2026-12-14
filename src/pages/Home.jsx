@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react"
 import { Link } from "react-router-dom"
 import Films from "../components/Films"
-import { clientLogos, clients, gallery, process, services, stats, studio } from "../data/site"
+import { clientLogos, clients, gallery, process, services, stats } from "../data/site"
 import usePageTitle from "../hooks/usePageTitle"
 
 export default function Home() {
@@ -442,34 +442,6 @@ export default function Home() {
 
       {/* Instagram Reel Section */}
       <Films />
-
-      {/* High-Impact Pre-Footer CTA (Light Executive Palette) */}
-      <section className="relative overflow-hidden border-t border-[#17172d] bg-[#ff805f] py-24 text-[#17172d] md:py-32">
-        <div className="absolute -right-24 -bottom-40 h-96 w-96 rounded-full border-[70px] border-white/25" />
-        <div className="relative z-10 mx-auto max-w-[1600px] px-5 sm:px-8 lg:px-12 xl:px-16">
-          <p className="text-[11px] font-bold uppercase tracking-[0.22em]">Start something</p>
-          <h2 className="mt-5 max-w-5xl text-5xl font-black leading-[0.92] tracking-[-0.055em] sm:text-7xl md:text-8xl">
-            Make your next move <span className="font-serif font-semibold italic">unmissable.</span>
-          </h2>
-          <p className="mt-7 max-w-xl text-lg leading-relaxed text-[#17172d]/75">
-            Full rebrand, performance marketing or a digital experience—we'll shape the right team around the outcome.
-          </p>
-          <div className="mt-10 flex flex-wrap gap-4">
-            <Link
-              to="/contact"
-              className="inline-flex items-center justify-center rounded-full bg-[#17172d] px-8 py-4 text-sm font-bold text-white transition-colors hover:bg-white hover:text-[#17172d]"
-            >
-              <span>Write to us</span>
-            </Link>
-            <a
-              href={`tel:${studio.phoneTel}`}
-              className="inline-flex items-center rounded-full border border-[#17172d] px-7 py-4 text-base font-bold text-[#17172d] transition-colors hover:bg-white"
-            >
-              <span>Call {studio.phoneDisplay}</span>
-            </a>
-          </div>
-        </div>
-      </section>
     </div>
   )
 }
