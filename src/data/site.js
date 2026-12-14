@@ -534,65 +534,85 @@ export const beliefs = [
 
 export const industries = industryGroups.map(({ title }) => title)
 
+export const hrEmail = "hr.mindful@outlook.com"
+
 export const openings = [
   {
+    id: "content-manager",
+    title: "Content Manager",
+    place: "Exp. 1–2 Years · Pimple Saudagar · Full-Time Work From Office",
+    poster: "/hiring/content-manager.jpg",
+    summary:
+      "Plan, create, and grow brand storytelling across social, web, and campaign calendars.",
+    looking: [
+      "1–2 years of experience managing content calendars and brand campaigns",
+      "Strong planning, creative direction, and growth mindset",
+      "Hands-on coordination with design, video, and performance teams",
+    ],
+  },
+  {
+    id: "copywriter",
+    title: "Copywriter",
+    place: "Exp. 1–2 Years · Pimple Saudagar · Full-Time Work From Office",
+    poster: "/hiring/copywriter.jpg",
+    summary:
+      "Ideas, concepts, campaigns, brand stories, content, and strategy written with clarity and punch.",
+    looking: [
+      "1–2 years writing ad copy, campaign concepts, brand stories, and web copy",
+      "Sharp conceptual thinking and headline craft",
+      "Ability to adapt tone across real estate, consumer, and corporate brands",
+    ],
+  },
+  {
+    id: "video-editor",
+    title: "Video Editor",
+    place: "Exp. 1–2 Years · Pimple Saudagar · Full-Time Work From Office",
+    poster: "/hiring/video-editor.jpg",
+    summary:
+      "Reels, brand films, motion graphics, and AI-assisted video edits built for attention.",
+    looking: [
+      "Proficiency in After Effects, Premiere Pro, DaVinci Resolve, and CapCut",
+      "Experience integrating Generative AI tools into video workflows",
+      "Strong sense of pacing, sound design, and visual storytelling",
+    ],
+  },
+  {
     id: "graphic-designer",
-    title: "Graphic designer",
-    place: "Pune office",
+    title: "Graphic Designer",
+    place: "Exp. 1–2 Years · Pimple Saudagar · Full-Time Work From Office",
+    poster: "/hiring/graphic-designer.jpg",
     summary:
-      "Campaign art, brand applications, social creatives, and print that stay consistent from the first sketch to the final file.",
+      "Campaign art, brand identities, social creatives, and print collateral crafted with artistic precision.",
     looking: [
-      "A portfolio of brand, campaign, or social work",
-      "Comfort with layout, type, and colour as one system",
-      "Care with files other people have to use",
+      "Hands-on mastery of Photoshop (Ps), Illustrator (Ai), InDesign (Id), and CorelDRAW",
+      "Strong portfolio across branding, social creatives, and print design",
+      "Attention to typography, layout balance, and production-ready files",
     ],
   },
   {
-    id: "digital-marketing",
-    title: "Digital marketing executive",
-    place: "Pune office",
+    id: "social-media-specialist",
+    title: "Social Media Specialist (AI Expert)",
+    place: "Exp. 1–2 Years · Pimple Saudagar · Full-Time Work From Office",
+    poster: "/hiring/social-media-specialist.jpg",
     summary:
-      "Planning and publishing for client brands: content calendars, campaigns, and a presence that stays recognisably theirs.",
+      "Social media, paid ads, AI tools, content planning, performance, and measurable growth.",
     looking: [
-      "Experience running social or campaign work for real businesses",
-      "Clear writing and a sense of what a post is for",
-      "Comfort reporting what happened, in plain language",
+      "1–2 years managing social media, Meta/Google paid ads, and performance growth",
+      "Fluency with AI tools for content planning and campaign optimisation",
+      "Data-driven reporting focused on engagement and lead generation",
     ],
   },
   {
-    id: "content-writer",
-    title: "Content writer",
-    place: "Pune office",
+    id: "ai-specialist",
+    title: "AI Specialist",
+    place: "Exp. 1–2 Years · Pimple Saudagar · Full-Time Work From Office",
+    poster: "/hiring/ai-specialist.jpg",
     summary:
-      "Websites, captions, brand stories, and ad lines written in a voice a client would actually say out loud.",
+      "Prompt engineering, workflow automation, custom AI agents, and generative media pipelines.",
     looking: [
-      "Samples of web, brand, or campaign writing",
-      "The habit of cutting a sentence until it is specific",
-      "Willingness to write for a business, not for yourself",
-    ],
-  },
-  {
-    id: "web-ui",
-    title: "Website & UI designer",
-    place: "Pune office",
-    summary:
-      "Marketing sites and landing pages that explain a company clearly and make it easy to get in touch.",
-    looking: [
-      "A portfolio of websites or interface work",
-      "Layouts that still make sense on a phone",
-      "An eye for hierarchy, not decoration alone",
-    ],
-  },
-  {
-    id: "performance",
-    title: "Performance marketing executive",
-    place: "Pune office",
-    summary:
-      "Search and social campaigns judged by enquiries, with offers, audiences, and landing pages planned as one path.",
-    looking: [
-      "Hands-on work with paid search or paid social",
-      "Interest in leads, not only reach",
-      "Comfort explaining spend in language a client can use",
+      "Strong Prompt Engineering (ChatGPT, Claude, Gemini) & AI Image/Video Tools (Midjourney, Runway, Kling, ElevenLabs)",
+      "Automation Platforms (n8n, Make, Zapier) & Google Workspace Automation (Sheets, Docs, Apps Script)",
+      "Agent Building (Custom GPTs, Claude Projects, LangChain, CrewAI) & API/Webhook Basics (JSON, REST)",
     ],
   },
 ]
