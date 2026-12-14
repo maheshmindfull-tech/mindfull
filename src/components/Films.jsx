@@ -3,7 +3,7 @@ import { films, studio } from "../data/site"
 export default function Films() {
   return (
     <section className="relative border-y border-[#17172d] bg-[#fffdf8] py-24 text-[#17172d] md:py-32">
-      <div className="relative mx-auto max-w-7xl px-5 sm:px-8">
+      <div className="relative mx-auto max-w-[1600px] px-5 sm:px-8 lg:px-12 xl:px-16">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div>
             <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#74738a]">Social stories</p>

@@ -125,7 +125,7 @@ export default function Home() {
 
       {/* Figures Bar */}
       <section className="border-b border-[#ded9ce] bg-[#fffdf8] py-12" aria-label="Key Figures">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8">
+        <div className="mx-auto max-w-[1600px] px-5 sm:px-8 lg:px-12 xl:px-16">
           <dl className="grid grid-cols-2 divide-x divide-[#ded9ce] md:grid-cols-4">
             {stats.map((stat) => (
               <div key={stat.label} className="px-5 first:pl-0 sm:px-8">
@@ -141,10 +141,10 @@ export default function Home() {
 
       {/* Services Section */}
       <section ref={servicesRef} className="studio-grid bg-[#f7f5ef] py-24 md:py-32" aria-labelledby="services-heading">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8">
+        <div className="mx-auto max-w-[1600px] px-5 sm:px-8 lg:px-12 xl:px-16">
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <div>
-              <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#74738a]">01 / Services</p>
+              <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#74738a]">Services</p>
               <h2 id="services-heading" className="mt-5 max-w-3xl text-4xl font-black leading-[0.95] tracking-[-0.05em] text-[#17172d] sm:text-5xl md:text-6xl">
                 Five disciplines. <span className="font-serif font-semibold italic">One brand</span> in motion.
               </h2>
@@ -239,11 +239,11 @@ export default function Home() {
       </section>
 
       {/* Selected Work Showcase */}
-      <section className="border-t border-[#ded9ce] bg-[#f7f5ef] py-24 md:py-32" aria-labelledby="work-heading">
-        <div className="mx-auto max-w-[1500px] px-5 sm:px-8">
+      <section className="border-t border-[#ded9ce] bg-[#f7f5ef] py-20 md:py-24" aria-labelledby="work-heading">
+        <div className="mx-auto max-w-[1600px] px-5 sm:px-8 lg:px-12 xl:px-16">
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <div>
-              <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#74738a]">02 / Selected work</p>
+              <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#74738a]">Selected work</p>
               <h2 id="work-heading" className="mt-5 max-w-4xl text-5xl font-black leading-[0.92] tracking-[-0.055em] text-[#17172d] sm:text-6xl md:text-7xl">
                 Built to make <span className="font-serif font-semibold italic">a mark.</span>
               </h2>
@@ -256,53 +256,55 @@ export default function Home() {
             </Link>
           </div>
 
-          <div className="mt-16 grid gap-px overflow-hidden border border-[#ded9ce] bg-[#ded9ce] md:grid-cols-2 xl:grid-cols-3">
+          <div className="mt-12 grid gap-px overflow-hidden border border-[#ded9ce] bg-[#ded9ce] sm:grid-cols-2 lg:grid-cols-4">
             {clients.map((client, index) => (
               <article
                 key={client.name}
-                className="group overflow-hidden bg-[#fffdf8]"
+                className="group flex flex-col justify-between overflow-hidden bg-[#fffdf8]"
               >
-                <div className="relative aspect-[4/3] overflow-hidden bg-[#17172d]">
-                  <img
-                    src={client.image}
-                    alt={client.imageAlt}
-                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#17172d]/70 via-transparent to-transparent" />
-                  <span className="absolute top-5 left-5 text-xs font-bold tracking-[0.16em] text-white">0{index + 1}</span>
-                  <span className="absolute top-5 right-5 rounded-full border border-white/30 bg-[#17172d]/50 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.12em] text-white backdrop-blur-md">
-                    {client.industry}
-                  </span>
-                  <div className="absolute bottom-5 left-5 flex h-14 w-36 items-center justify-center rounded-full bg-white px-4 shadow-lg">
+                <div>
+                  <div className="relative aspect-[16/10] overflow-hidden bg-[#17172d]">
                     <img
-                      src={client.logo}
-                      alt={`${client.name} logo`}
-                      className="max-h-9 max-w-full object-contain"
+                      src={client.image}
+                      alt={client.imageAlt}
+                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                     />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#17172d]/70 via-transparent to-transparent" />
+                    <span className="absolute top-3 left-3 text-[11px] font-bold tracking-[0.16em] text-white">0{index + 1}</span>
+                    <span className="absolute top-3 right-3 rounded-full border border-white/30 bg-[#17172d]/50 px-2.5 py-1 text-[9px] font-bold uppercase tracking-[0.12em] text-white backdrop-blur-md">
+                      {client.industry}
+                    </span>
+                    <div className="absolute bottom-3 left-3 flex h-10 w-28 items-center justify-center rounded-full bg-white px-3 shadow-md">
+                      <img
+                        src={client.logo}
+                        alt={`${client.name} logo`}
+                        className="max-h-7 max-w-full object-contain"
+                      />
+                    </div>
                   </div>
-                </div>
 
-                <div className="p-7">
-                  <div className="flex items-center justify-between text-[10px] font-bold uppercase tracking-[0.14em] text-[#74738a]">
-                    <span>{client.place}</span>
-                    <span>{client.support}</span>
+                  <div className="p-5">
+                    <div className="flex items-center justify-between text-[10px] font-bold uppercase tracking-[0.14em] text-[#74738a]">
+                      <span>{client.place}</span>
+                      <span>{client.support}</span>
+                    </div>
+                    <h3 className="mt-2.5 text-lg font-extrabold tracking-[-0.025em] text-[#17172d]">
+                      {client.name}
+                    </h3>
+                    <p className="mt-2 line-clamp-3 text-xs leading-relaxed text-[#74738a]">
+                      {client.summary}
+                    </p>
+                    {client.url && (
+                      <a
+                        href={client.url}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="mt-4 inline-flex items-center text-xs font-semibold text-slate-900 transition-colors hover:text-slate-600"
+                      >
+                        <span>Visit Live Website</span>
+                      </a>
+                    )}
                   </div>
-                  <h3 className="mt-4 text-2xl font-black tracking-[-0.035em] text-[#17172d]">
-                    {client.name}
-                  </h3>
-                  <p className="mt-3 text-sm leading-relaxed text-[#74738a]">
-                    {client.summary}
-                  </p>
-                  {client.url && (
-                    <a
-                      href={client.url}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="mt-6 inline-flex items-center text-sm font-semibold text-slate-900 hover:text-slate-600 transition-colors"
-                    >
-                      <span>Visit Live Website</span>
-                    </a>
-                  )}
                 </div>
               </article>
             ))}
@@ -312,7 +314,7 @@ export default function Home() {
 
       {/* Studio Photo Mosaic */}
       <section className="border-y border-[#ded9ce] bg-[#17172d] py-10" aria-label="Company photographs">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8">
+        <div className="mx-auto max-w-[1600px] px-5 sm:px-8 lg:px-12 xl:px-16">
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {gallery.map((photo) => (
               <div key={photo.src} className="group overflow-hidden border border-white/10 bg-white/5">
@@ -329,12 +331,12 @@ export default function Home() {
 
       {/* Process Section ("How We Work") */}
       <section className="bg-[#fffdf8] py-20 md:py-28" aria-labelledby="process-heading">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8">
+        <div className="mx-auto max-w-[1600px] px-5 sm:px-8 lg:px-12 xl:px-16">
           <div className="grid items-center gap-10 lg:grid-cols-[0.34fr_0.66fr] lg:gap-12">
             {/* Left Column: Heading & CTA */}
             <div>
               <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#74738a]">
-                03 / The process
+                The process
               </p>
               <h2
                 id="process-heading"
@@ -448,8 +450,8 @@ export default function Home() {
       {/* High-Impact Pre-Footer CTA (Light Executive Palette) */}
       <section className="relative overflow-hidden border-t border-[#17172d] bg-[#ff805f] py-24 text-[#17172d] md:py-32">
         <div className="absolute -right-24 -bottom-40 h-96 w-96 rounded-full border-[70px] border-white/25" />
-        <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-8">
-          <p className="text-[11px] font-bold uppercase tracking-[0.22em]">04 / Start something</p>
+        <div className="relative z-10 mx-auto max-w-[1600px] px-5 sm:px-8 lg:px-12 xl:px-16">
+          <p className="text-[11px] font-bold uppercase tracking-[0.22em]">Start something</p>
           <h2 className="mt-5 max-w-5xl text-5xl font-black leading-[0.92] tracking-[-0.055em] sm:text-7xl md:text-8xl">
             Make your next move <span className="font-serif font-semibold italic">unmissable.</span>
           </h2>

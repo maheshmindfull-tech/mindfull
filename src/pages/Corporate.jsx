@@ -338,16 +338,16 @@ export default function Corporate() {
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(payload),
         })
+        setStatus("sent")
+        setStatusMessage("Enquiry logged to Google Sheet & emailed to our corporate team.")
+      } else {
+        window.location.href = mailtoHref
+        setStatus("sent")
+        setStatusMessage("Opening your email client to send this enquiry to our corporate team.")
       }
-      setStatus("sent")
-      setStatusMessage(
-        webhookUrl
-          ? "Enquiry logged to Google Sheet & emailed to our corporate team."
-          : "Enquiry ready! Click 'Send via Email' below or configure VITE_CORPORATE_SHEET_WEBHOOK for Google Sheets."
-      )
     } catch {
       setStatus("error")
-      setStatusMessage("Could not reach the sheet webhook. You can still send directly via Email below.")
+      setStatusMessage("Could not submit right now. Please try again.")
     }
   }
 
@@ -755,13 +755,6 @@ export default function Corporate() {
                 >
                   {status === "submitting" ? "Sending..." : "Submit Enquiry"}
                 </button>
-
-                <a
-                  href={mailtoHref}
-                  className="rounded-full border border-[#17172d] px-6 py-3 text-xs font-bold uppercase tracking-[0.16em] text-[#17172d] transition-colors hover:bg-[#17172d] hover:text-white"
-                >
-                  Send via Email
-                </a>
               </div>
 
               {statusMessage && (

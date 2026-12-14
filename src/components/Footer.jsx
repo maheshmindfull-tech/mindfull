@@ -23,37 +23,6 @@ const socialLinks = [
 export default function Footer() {
   return (
     <footer className="relative border-t border-[#ded9ce] bg-[#17172d] text-[#c9c8d4]">
-      {/* Top Banner */}
-      <div className="border-b border-white/10 bg-[#20203a]">
-        <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 px-5 py-12 sm:px-8 md:flex-row md:items-center">
-          <div>
-            <span className="inline-flex items-center gap-2 rounded-[10px] border border-slate-200 bg-white px-3 py-1 text-xs font-semibold uppercase tracking-widest text-slate-700 shadow-2xs">
-              <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
-              Let’s Connect
-            </span>
-            <h2 className="mt-3 font-serif text-4xl font-semibold tracking-tight text-white md:text-5xl">
-              Have a project in mind?
-            </h2>
-          </div>
-          <div className="flex flex-wrap items-center gap-3">
-            <Link
-              to="/contact"
-              className="inline-flex items-center rounded-[10px] bg-slate-900 px-6 py-3 text-sm font-semibold text-white shadow-xs transition-colors hover:bg-slate-800 active:bg-slate-950"
-            >
-              <span>Contact us</span>
-            </Link>
-            <a
-              href={studio.whatsapp}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center rounded-[10px] border border-slate-300 bg-white px-5 py-3 text-sm font-medium text-slate-700 shadow-2xs transition-colors hover:border-slate-900 hover:text-slate-900 hover:bg-slate-50"
-            >
-              <span>WhatsApp Us</span>
-            </a>
-          </div>
-        </div>
-      </div>
-
       {/* Main Footer Content */}
       <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8">
         <div className="grid gap-12 md:grid-cols-12">

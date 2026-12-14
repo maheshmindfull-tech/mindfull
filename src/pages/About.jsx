@@ -1,7 +1,14 @@
 import { Link } from "react-router-dom"
 import PageHeader from "../components/PageHeader"
-import { beliefs, industries, stats, studio } from "../data/site"
+import { beliefs, stats, studio } from "../data/site"
 import usePageTitle from "../hooks/usePageTitle"
+
+const teamPhotos = [
+  { src: "/images/studio.jpg", alt: "Mindfull team collaborating around laptops" },
+  { src: "/images/meeting.jpg", alt: "Mindfull team reviewing work together" },
+  { src: "/images/design.jpg", alt: "Mindfull designer sketching a layout" },
+  { src: "/images/campaign.jpg", alt: "Mindfull designer working with colour swatches" },
+]
 
 export default function About() {
   usePageTitle("About · Mindfull Creative Studio Pune")
@@ -121,49 +128,42 @@ export default function About() {
         </div>
       </section>
 
-      {/* Industry Focus */}
-      <section className="bg-slate-900 py-24 text-white md:py-32 border-t border-slate-800">
+      {/* Studio Team Photos */}
+      <section className="border-t border-slate-200 bg-[#f7f5ef] py-20 md:py-28" aria-labelledby="team-heading">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
-          <div className="grid gap-12 lg:grid-cols-12 lg:items-center">
-            <div className="lg:col-span-7">
-              <span className="inline-flex items-center gap-2 rounded-[10px] border border-slate-700 bg-slate-800 px-3 py-1 text-xs font-semibold uppercase tracking-widest text-slate-300">
-                Industry Expertise
+          <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+            <div>
+              <span className="inline-flex items-center gap-2 rounded-[10px] border border-[#ded9ce] bg-white px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-slate-700">
+                Our Team
               </span>
-              <h2 className="mt-4 font-display text-3xl font-extrabold tracking-tight text-white sm:text-4xl md:text-5xl">
-                Who we regularly partner with.
+              <h2
+                id="team-heading"
+                className="mt-4 font-display text-3xl font-extrabold tracking-tight text-[#17172d] sm:text-4xl md:text-5xl"
+              >
+                The people behind Mindfull.
               </h2>
-              <p className="mt-6 text-lg text-slate-300 max-w-xl">
-                From landmark regional infrastructure and luxury real estate towers to fast-growing consumer products and digital platforms.
-              </p>
-
-              <div className="mt-8 flex flex-wrap gap-2.5">
-                {industries.map((industry) => (
-                  <span
-                    key={industry}
-                    className="rounded-[10px] border border-slate-800 bg-slate-950 px-4 py-2 text-sm font-medium text-slate-300"
-                  >
-                    {industry}
-                  </span>
-                ))}
-              </div>
             </div>
+            <Link
+              to="/careers"
+              className="inline-flex w-fit items-center rounded-full border border-[#17172d] px-5 py-2.5 text-xs font-bold uppercase tracking-[0.16em] text-[#17172d] transition-colors hover:bg-[#17172d] hover:text-white"
+            >
+              Join the team
+            </Link>
+          </div>
 
-            <div className="rounded-3xl border border-slate-800 bg-slate-950 p-8 lg:col-span-5 shadow-sm">
-              <h3 className="font-display text-2xl font-bold text-white">
-                Ready to take the next step?
-              </h3>
-              <p className="mt-4 text-sm leading-relaxed text-slate-400">
-                If your business requires a clearer market position, a modern digital presence, or an agency partner that understands lead generation, let's talk.
-              </p>
-              <div className="mt-8">
-                <Link
-                  to="/contact"
-                  className="inline-flex w-full items-center justify-center rounded-[10px] bg-white py-3.5 text-center text-sm font-bold text-slate-950 shadow-xs hover:bg-slate-100"
-                >
-                  <span>Connect with Our Team</span>
-                </Link>
+          <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {teamPhotos.map((photo) => (
+              <div
+                key={photo.src}
+                className="group overflow-hidden rounded-3xl border border-[#ded9ce] bg-white"
+              >
+                <img
+                  src={photo.src}
+                  alt={photo.alt}
+                  className="aspect-[3/4] w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                />
               </div>
-            </div>
+            ))}
           </div>
         </div>
       </section>
