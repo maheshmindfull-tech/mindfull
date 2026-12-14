@@ -58,12 +58,9 @@ export default function Home() {
               </p>
               <Link
                 to="/contact"
-                className="group inline-flex shrink-0 items-center gap-4 rounded-full bg-[#17172d] py-2 pl-6 pr-2 text-sm font-bold text-white transition-all duration-300 hover:bg-[#ff805f] hover:text-[#17172d]"
+                className="inline-flex shrink-0 items-center justify-center rounded-full bg-[#17172d] px-7 py-3.5 text-sm font-bold text-white transition-all duration-300 hover:bg-[#ff805f] hover:text-[#17172d]"
               >
                 Start a project
-                <span className="flex h-11 w-11 items-center justify-center rounded-full bg-white text-lg text-[#17172d] transition-transform duration-300 group-hover:rotate-45">
-                  ↗
-                </span>
               </Link>
             </div>
 
@@ -104,7 +101,7 @@ export default function Home() {
           to="/contact"
           className="absolute right-0 bottom-20 hidden -translate-y-1/2 rotate-90 items-center gap-3 border-l border-[#ded9ce] bg-[#fffefa] px-5 py-3 text-[10px] font-bold uppercase tracking-[0.22em] text-[#17172d] lg:flex"
         >
-          Start a conversation <span className="text-base">↗</span>
+          Start a conversation
         </Link>
       </section>
 
@@ -153,7 +150,7 @@ export default function Home() {
               to="/services"
               className="group inline-flex w-fit items-center gap-3 rounded-full border border-[#17172d] px-5 py-3 text-[10px] font-bold uppercase tracking-[0.16em] text-[#17172d] transition-colors hover:bg-[#17172d] hover:text-white"
             >
-              <span>Browse all services</span><span className="transition-transform group-hover:translate-x-1">↗</span>
+              <span>Browse all services</span>
             </Link>
           </div>
 
@@ -197,7 +194,7 @@ export default function Home() {
                         to={`/services/${service.id}`}
                         className={`mt-6 inline-flex items-center gap-2 rounded-full border px-4 py-2.5 text-[10px] font-bold uppercase tracking-[0.15em] transition-colors ${isDark ? "border-[#ff805f] text-[#ff805f] hover:bg-[#ff805f] hover:text-[#17172d]" : "border-[#17172d] text-[#17172d] hover:bg-[#17172d] hover:text-white"}`}
                       >
-                        Know more <span>↗</span>
+                        Know more
                       </Link>
                     </div>
                   </div>
@@ -252,7 +249,7 @@ export default function Home() {
               to="/work"
               className="group inline-flex items-center gap-3 border-b border-[#17172d] pb-2 text-sm font-bold"
             >
-              <span>View full roster</span><span className="transition-transform group-hover:translate-x-1">↗</span>
+              <span>View full roster</span>
             </Link>
           </div>
 
@@ -353,7 +350,6 @@ export default function Home() {
                 className="group mt-7 inline-flex items-center gap-2.5 rounded-full border border-[#17172d] px-5 py-2.5 text-[11px] font-bold uppercase tracking-[0.16em] text-[#17172d] transition-colors hover:bg-[#17172d] hover:text-white"
               >
                 <span>Explore more</span>
-                <span className="transition-transform group-hover:translate-x-0.5">↗</span>
               </Link>
             </div>
 
@@ -461,9 +457,9 @@ export default function Home() {
           <div className="mt-10 flex flex-wrap gap-4">
             <Link
               to="/contact"
-              className="group inline-flex items-center gap-5 rounded-full bg-[#17172d] py-2 pl-6 pr-2 text-sm font-bold text-white"
+              className="inline-flex items-center justify-center rounded-full bg-[#17172d] px-8 py-4 text-sm font-bold text-white transition-colors hover:bg-white hover:text-[#17172d]"
             >
-              <span>Write to us</span><span className="flex h-11 w-11 items-center justify-center rounded-full bg-white text-lg text-[#17172d] transition-transform group-hover:rotate-45">↗</span>
+              <span>Write to us</span>
             </Link>
             <a
               href={`tel:${studio.phoneTel}`}

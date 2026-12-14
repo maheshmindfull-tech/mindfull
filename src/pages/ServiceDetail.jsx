@@ -191,7 +191,7 @@ export default function ServiceDetail() {
               to="/work"
               className="group inline-flex w-fit items-center gap-3 border-b border-[#17172d] pb-2 text-sm font-bold text-[#17172d]"
             >
-              Explore all work <span className="transition-transform group-hover:translate-x-1">↗</span>
+              Explore all work
             </Link>
           </div>
 

@@ -53,12 +53,9 @@ export default function Industries() {
                           href={client.url}
                           target="_blank"
                           rel="noreferrer"
-                          className="group inline-flex items-center gap-2 border border-[#ded9ce] bg-[#fffdf8] px-3.5 py-2.5 text-sm font-semibold text-[#17172d] transition-colors hover:border-[#ff805f] hover:bg-[#ff805f]/10"
+                          className="inline-flex items-center border border-[#ded9ce] bg-[#fffdf8] px-3.5 py-2.5 text-sm font-semibold text-[#17172d] transition-colors hover:border-[#ff805f] hover:bg-[#ff805f]/10"
                         >
                           {client.name}
-                          <span aria-hidden="true" className="text-[#ed6647] transition-transform group-hover:translate-x-0.5">
-                            ↗
-                          </span>
                         </a>
                       ) : (
                         <span className="inline-flex border border-[#ded9ce] bg-[#fffdf8] px-3.5 py-2.5 text-sm font-semibold text-[#17172d]">

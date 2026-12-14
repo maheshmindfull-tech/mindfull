@@ -413,7 +413,7 @@ export default function Corporate() {
               onClick={() => setShowCustomizer(false)}
               className="inline-flex items-center gap-2 rounded-full border border-[#17172d] bg-white px-4 py-2 text-xs font-bold uppercase tracking-[0.14em] text-[#17172d] transition-colors hover:bg-[#17172d] hover:text-white"
             >
-              ← Back to Catalog
+              Back to Catalog
             </button>
           </div>
 
