@@ -471,22 +471,32 @@ export const gallery = [
 
 export const films = [
   {
-    id: "De06I86tGAu",
-    title: "From vision to execution",
-    text: "How the company takes a brand from the brief through branding, campaigns, and creative media.",
-    image: "/images/campaign.jpg",
+    id: "DgrNGdrPDhW",
+    url: "https://www.instagram.com/manishinmarketing/reel/DgrNGdrPDhW/",
+    title: "Marketing that moves",
+    text: "Behind the scenes on strategy, storytelling, and real-world brand execution.",
+    image: "/images/reels/DgrNGdrPDhW.jpg",
   },
   {
-    id: "DeMk_9XivF0",
-    title: "We think. We listen. We build.",
-    text: "A straight take on what the team actually does with a brief.",
-    image: "/images/studio.jpg",
+    id: "DgsV2yCNa-1",
+    url: "https://www.instagram.com/mindfull_creative_studio/reel/DgsV2yCNa-1/",
+    title: "Studio reel · Creative process",
+    text: "How the team turns a client brief into design, digital, and campaign momentum.",
+    image: "/images/reels/DgsV2yCNa-1.jpg",
   },
   {
-    id: "Dd5zLSJCJAS",
-    title: "Same deadlines. Different energy.",
-    text: "A short film about the two kinds of teams inside an agency.",
-    image: "/images/meeting.jpg",
+    id: "DgxONeOt9Tg",
+    url: "https://www.instagram.com/mindfull_creative_studio/reel/DgxONeOt9Tg/",
+    title: "Built with intent",
+    text: "A closer look at craft, visual systems, and creative direction inside the studio.",
+    image: "/images/reels/DgxONeOt9Tg.jpg",
+  },
+  {
+    id: "Dg0D5a5tmeR",
+    url: "https://www.instagram.com/mindfull_creative_studio/reel/Dg0D5a5tmeR/",
+    title: "Inside Mindfull",
+    text: "Latest studio stories, campaigns, and creative energy from Pimple Saudagar, Pune.",
+    image: "/images/reels/Dg0D5a5tmeR.jpg",
   },
 ]
 

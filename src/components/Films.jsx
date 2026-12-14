@@ -27,11 +27,11 @@ export default function Films() {
           </a>
         </div>
 
-        <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {films.map((film) => (
             <a
               key={film.id}
-              href={`https://www.instagram.com/reel/${film.id}/`}
+              href={film.url ?? `https://www.instagram.com/reel/${film.id}/`}
               target="_blank"
               rel="noreferrer"
               className="group block overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xs transition-all duration-300 hover:border-slate-400 hover:shadow-xl hover:-translate-y-1"

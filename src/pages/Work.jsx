@@ -16,7 +16,7 @@ const projects = [
     serviceIds: [],
     image: film.image,
     alt: film.title,
-    href: `https://www.instagram.com/reel/${film.id}/`,
+    href: film.url ?? `https://www.instagram.com/reel/${film.id}/`,
   })),
 ]
 
