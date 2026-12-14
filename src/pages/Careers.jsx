@@ -79,7 +79,11 @@ export default function Careers() {
 
   return (
     <div className="overflow-hidden">
-      <PageHeader eyebrow="Careers" title="Come do the work with us.">
+      <PageHeader
+        eyebrow="Careers"
+        title="Come do the work with us."
+        backgroundImage="/images/careers-hero-bg.jpg"
+      >
         Mindfull Creative Studio hires designers, writers, and marketers for the Pune office. If your work is careful and you like client problems, send it across.
       </PageHeader>
 

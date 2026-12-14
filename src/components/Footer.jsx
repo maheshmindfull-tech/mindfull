@@ -60,7 +60,7 @@ export default function Footer() {
           {/* Brand Column */}
           <div className="md:col-span-5">
             <Link to="/" aria-label="Mindfull Creative Studio">
-              <Logo />
+              <Logo tone="light" />
             </Link>
             <p className="mt-6 max-w-sm text-sm leading-relaxed text-[#aaaabc]">
               {studio.tagline} We build brand identities, digital experiences, and performance campaigns that deliver tangible commercial results.

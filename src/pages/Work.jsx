@@ -54,15 +54,23 @@ export default function Work() {
 
   return (
     <div className="overflow-hidden bg-[#fffdf8]">
-      <header className="border-b border-[#ded9ce] bg-white">
-        <div className="mx-auto grid max-w-7xl gap-8 px-5 py-16 sm:px-8 md:grid-cols-2 md:items-center md:gap-16 md:py-24">
-          <div>
-            <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#74738a]">Mindfull / Selected work</p>
-            <h1 className="mt-5 max-w-xl text-6xl font-black leading-[0.88] tracking-[-0.06em] text-[#17172d] sm:text-7xl md:text-8xl">
-              Work that <span className="font-serif font-semibold italic">moves.</span>
-            </h1>
-          </div>
-          <p className="max-w-xl text-lg leading-relaxed text-[#626174] md:justify-self-end md:text-xl">
+      <header className="relative flex min-h-[calc(100dvh-64px)] items-center overflow-hidden border-b border-[#ded9ce] bg-[#f7f4ec] sm:min-h-[calc(100dvh-76px)]">
+        <img
+          src="/images/work-hero-bg.jpg"
+          alt=""
+          aria-hidden="true"
+          className="absolute inset-0 h-full w-full object-cover object-right"
+        />
+        <div
+          className="absolute inset-0 bg-gradient-to-r from-[#fffdf8]/95 via-[#fffdf8]/75 to-transparent lg:via-[#fffdf8]/45"
+          aria-hidden="true"
+        />
+        <div className="relative z-10 w-full px-5 py-16 sm:px-8 md:py-24 lg:px-12 xl:px-16">
+          <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#74738a]">Mindfull / Selected work</p>
+          <h1 className="mt-5 max-w-3xl text-6xl font-black leading-[0.88] tracking-[-0.06em] text-[#17172d] sm:text-7xl md:text-8xl">
+            Work that <span className="font-serif font-semibold italic">moves.</span>
+          </h1>
+          <p className="mt-6 max-w-2xl text-lg leading-relaxed text-[#4d4c60] md:text-xl">
             A collection of client collaborations and studio films—made to catch the eye, tell a story, and stay with you.
           </p>
         </div>

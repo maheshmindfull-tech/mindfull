@@ -8,6 +8,7 @@ const links = [
   { to: "/about", label: "About" },
   { to: "/services", label: "Services" },
   { to: "/work", label: "Work" },
+  { to: "/corporate", label: "Corporate" },
   { to: "/industries", label: "Industries" },
   { to: "/careers", label: "Careers" },
 ]
@@ -35,6 +36,7 @@ export default function Navbar() {
   const location = useLocation()
   const routeKey = `${location.pathname}${location.hash}`
   const [prevRouteKey, setPrevRouteKey] = useState(routeKey)
+  const activeService = services.find((service) => location.pathname === `/services/${service.id}`)
 
   if (routeKey !== prevRouteKey) {
     setPrevRouteKey(routeKey)
@@ -62,20 +64,18 @@ export default function Navbar() {
   }, [open])
 
   const linkClass = ({ isActive }) =>
-    `inline-flex items-center gap-1 rounded-full px-4 py-2 text-sm transition-all duration-150 ${
-      isActive
-        ? "bg-[#17172d] text-white font-bold"
-        : "text-[#4d4c60] hover:text-[#17172d] hover:bg-[#eeeae1] font-medium"
+    `inline-flex items-center gap-1 rounded-full px-4 py-2 text-sm transition-all duration-150 ${isActive
+      ? "bg-[#17172d] text-white font-bold"
+      : "text-[#4d4c60] hover:text-[#17172d] hover:bg-[#eeeae1] font-medium"
     }`
 
   return (
     <>
       <header
-        className={`sticky top-0 z-50 transition-all duration-200 ${
-          scrolled || open
-            ? "border-b border-[#ded9ce] bg-[#fffdf8]/95 shadow-xs backdrop-blur-md"
-            : "border-b border-[#ded9ce]/70 bg-[#f7f5ef]/90 backdrop-blur-md"
-        }`}
+        className={`sticky top-0 z-50 transition-all duration-200 ${scrolled || open
+          ? "border-b border-[#ded9ce] bg-[#fffdf8]/95 shadow-xs backdrop-blur-md"
+          : "border-b border-[#ded9ce]/70 bg-[#f7f5ef]/90 backdrop-blur-md"
+          }`}
       >
         <div className="relative mx-auto flex h-16 sm:h-[4.75rem] max-w-7xl items-center justify-between px-5 sm:px-8">
           <div className="flex items-center">
@@ -118,40 +118,58 @@ export default function Navbar() {
                       aria-haspopup="true"
                       aria-expanded={servicesOpen}
                     >
-                      {link.label}
+                      <span className="whitespace-nowrap">
+                        {activeService ? activeService.title : link.label}
+                      </span>
                       <Chevron open={servicesOpen} />
                     </NavLink>
 
                     {servicesOpen && (
                     <div className="absolute top-full left-1/2 z-50 w-64 max-w-[calc(100vw-2.5rem)] -translate-x-1/2 pt-3">
                       <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white p-2 shadow-xl">
-                        <div className="flex flex-col">
+                        <div className="flex flex-col gap-0.5">
+                          <NavLink
+                            to="/services"
+                            end
+                            onClick={() => setServicesOpen(false)}
+                            className={({ isActive }) =>
+                              `flex items-center justify-between rounded-xl px-3 py-2 text-sm font-semibold transition-colors ${
+                                isActive
+                                  ? "bg-[#17172d] text-white"
+                                  : "text-slate-700 hover:bg-slate-50 hover:text-slate-950"
+                              }`
+                            }
+                          >
+                            {({ isActive }) => (
+                              <>
+                                <span>All Services</span>
+                                {isActive && <span className="h-2 w-2 rounded-full bg-[#ff805f]" />}
+                              </>
+                            )}
+                          </NavLink>
+                          <div className="my-1 border-t border-slate-100" />
                           {services.map((service) => (
                             <NavLink
                               key={service.id}
                               to={`/services/${service.id}`}
                               onClick={() => setServicesOpen(false)}
                               className={({ isActive }) =>
-                                `rounded-xl px-3 py-2 text-sm font-semibold transition-colors ${
+                                `flex items-center justify-between rounded-xl px-3 py-2 text-sm font-semibold transition-colors ${
                                   isActive
-                                    ? "bg-slate-100 text-slate-950"
+                                    ? "bg-[#17172d] text-white"
                                     : "text-slate-700 hover:bg-slate-50 hover:text-slate-950"
                                 }`
                               }
                             >
-                              {service.title}
+                              {({ isActive }) => (
+                                <>
+                                  <span>{service.title}</span>
+                                  {isActive && <span className="h-2 w-2 rounded-full bg-[#ff805f]" />}
+                                </>
+                              )}
                             </NavLink>
                           ))}
                         </div>
-                        <NavLink
-                          to="/services"
-                          end
-                          onClick={() => setServicesOpen(false)}
-                          className="mt-2 flex items-center justify-between rounded-xl border border-slate-100 px-3 py-2.5 text-sm font-semibold text-slate-800 transition-colors hover:bg-slate-50"
-                        >
-                          <span>View all services</span>
-                          <span aria-hidden="true">→</span>
-                        </NavLink>
                       </div>
                     </div>
                     )}
@@ -227,14 +245,13 @@ export default function Navbar() {
                         to={link.to}
                         onClick={() => setOpen(false)}
                         className={({ isActive }) =>
-                          `flex flex-1 items-center rounded-[10px] px-4 py-3 text-lg font-bold tracking-tight transition-colors ${
-                            isActive
-                              ? "bg-slate-100 text-slate-950"
-                              : "text-slate-700 hover:bg-slate-50 hover:text-slate-950"
+                          `flex flex-1 items-center rounded-[10px] px-4 py-3 text-lg font-bold tracking-tight transition-colors ${isActive
+                            ? "bg-slate-100 text-slate-950"
+                            : "text-slate-700 hover:bg-slate-50 hover:text-slate-950"
                           }`
                         }
                       >
-                        {link.label}
+                        {activeService ? activeService.title : link.label}
                       </NavLink>
                       <button
                         type="button"
@@ -249,16 +266,34 @@ export default function Navbar() {
                     </div>
                     {mobileServices && (
                       <ul id="mobile-services" className="mt-1 mb-2 ml-3 space-y-1 border-l border-slate-200 pl-3">
+                        <li>
+                          <NavLink
+                            to="/services"
+                            end
+                            onClick={() => {
+                              setOpen(false)
+                              setMobileServices(false)
+                            }}
+                            className={({ isActive }) =>
+                              `block rounded-[10px] px-3 py-2 text-sm font-semibold transition-colors ${
+                                isActive
+                                  ? "bg-[#17172d] text-white"
+                                  : "text-slate-600 hover:bg-slate-50 hover:text-slate-950"
+                              }`
+                            }
+                          >
+                            All Services
+                          </NavLink>
+                        </li>
                         {services.map((service) => (
                           <li key={service.id}>
                             <NavLink
                               to={`/services/${service.id}`}
                               onClick={() => setOpen(false)}
                               className={({ isActive }) =>
-                                `block rounded-[10px] px-3 py-2 text-sm font-semibold transition-colors ${
-                                  isActive
-                                    ? "bg-slate-100 text-slate-950"
-                                    : "text-slate-600 hover:bg-slate-50 hover:text-slate-950"
+                                `block rounded-[10px] px-3 py-2 text-sm font-semibold transition-colors ${isActive
+                                  ? "bg-slate-100 text-slate-950"
+                                  : "text-slate-600 hover:bg-slate-50 hover:text-slate-950"
                                 }`
                               }
                             >
@@ -276,10 +311,9 @@ export default function Navbar() {
                     end={link.end}
                     onClick={() => setOpen(false)}
                     className={({ isActive }) =>
-                      `flex items-center rounded-[10px] px-4 py-3 text-lg font-bold tracking-tight transition-colors ${
-                        isActive
-                          ? "bg-slate-100 text-slate-950 font-bold"
-                          : "text-slate-700 hover:bg-slate-50 hover:text-slate-950"
+                      `flex items-center rounded-[10px] px-4 py-3 text-lg font-bold tracking-tight transition-colors ${isActive
+                        ? "bg-slate-100 text-slate-950 font-bold"
+                        : "text-slate-700 hover:bg-slate-50 hover:text-slate-950"
                       }`
                     }
                   >

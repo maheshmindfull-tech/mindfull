@@ -10,6 +10,7 @@ export default function Industries() {
       <PageHeader
         eyebrow="Industries"
         title="Built for the industries that move everyday life."
+        backgroundImage="/images/industries-hero-bg.jpg"
       >
         From places people call home to the brands and services they rely on, we bring strategy, design, and digital thinking to the work behind each industry.
       </PageHeader>

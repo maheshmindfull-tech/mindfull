@@ -11,6 +11,7 @@ export default function About() {
       <PageHeader
         eyebrow="The company"
         title="A Pune company for brands that refuse to be ignored."
+        backgroundImage="/images/about-hero-bg.jpg"
       >
         Mindfull is a multi-disciplinary team of creative strategists, visual designers, and performance marketers.
         We blend high-craft aesthetics with commercial strategy so your business builds enduring recognition and generates quality leads.

@@ -3,6 +3,7 @@ import Layout from "./components/Layout"
 import About from "./pages/About"
 import Careers from "./pages/Careers"
 import Contact from "./pages/Contact"
+import Corporate from "./pages/Corporate"
 import Home from "./pages/Home"
 import Industries from "./pages/Industries"
 import NotFound from "./pages/NotFound"
@@ -21,6 +22,7 @@ export default function App() {
           <Route path="services" element={<Services />} />
           <Route path="services/:serviceId" element={<ServiceDetail />} />
           <Route path="work" element={<Work />} />
+          <Route path="corporate" element={<Corporate />} />
           <Route path="industries" element={<Industries />} />
           <Route path="careers" element={<Careers />} />
           <Route path="contact" element={<Contact />} />

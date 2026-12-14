@@ -33,7 +33,10 @@ export default function ServiceDetail() {
 
   return (
     <div className="overflow-hidden">
-      <PageHeader eyebrow={`Service ${service.index}`} title={service.title}>
+      <PageHeader
+        eyebrow={`Service ${service.index}`}
+        title={service.title}
+      >
         {service.summary}
       </PageHeader>
 

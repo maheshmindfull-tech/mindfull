@@ -40,7 +40,7 @@ export default function Home() {
     <div className="home-page">
       {/* Hero Section */}
       <section className="relative min-h-[calc(100dvh-76px)] overflow-hidden border-b border-[#ded9ce] bg-[#fffefa]">
-        <div className="mx-auto grid min-h-[calc(100dvh-76px)] max-w-[1600px] items-center px-5 py-14 sm:px-8 lg:grid-cols-[1.08fr_.92fr] lg:px-12 xl:px-16">
+        <div className="mx-auto grid min-h-[calc(100dvh-76px)] max-w-[1600px] items-center px-5 py-8 sm:px-8 lg:grid-cols-[1.08fr_.92fr] lg:px-12 lg:py-6 xl:px-16">
           <div className="rise relative z-10">
             <div className="mb-7 flex items-center gap-3 text-[11px] font-bold uppercase tracking-[0.22em] text-[#74738a]">
               <span className="h-px w-10 bg-[#17172d]" />
@@ -74,7 +74,7 @@ export default function Home() {
             </div>
           </div>
 
-          <div className="rise rise-delay relative mt-12 hidden h-[560px] items-center justify-center lg:flex xl:h-[620px]">
+          <div className="rise rise-delay relative hidden h-[500px] items-center justify-center lg:flex xl:h-[560px]">
             <div className="hero-orbit absolute h-[470px] w-[470px] rounded-full border border-dashed border-[#b8b5aa] xl:h-[530px] xl:w-[530px]" />
             <div className="hero-orbit-reverse absolute h-[390px] w-[390px] rounded-full border border-[#ded9ce] xl:h-[440px] xl:w-[440px]" />
 

@@ -11,6 +11,7 @@ export default function Services() {
       <PageHeader
         eyebrow="Capabilities"
         title="Strategy, design, and performance that produce real commercial growth."
+        backgroundImage="/images/services-hero-bg.jpg"
       >
         Digital marketing, brand identity, content creation, high-performance web development, and campaign collateral. Each capability stands firmly on its own, but delivers the greatest impact as an integrated system.
       </PageHeader>
