@@ -8,6 +8,7 @@ export default function Home() {
   const servicesRef = useRef(null)
   const [revealedServices, setRevealedServices] = useState(() => new Set())
   const [activeProcess, setActiveProcess] = useState(0)
+  const [activeWorkFilter, setActiveWorkFilter] = useState("All")
 
   useEffect(() => {
     const section = servicesRef.current
@@ -39,70 +40,33 @@ export default function Home() {
   return (
     <div className="home-page">
       {/* Hero Section */}
-      <section className="relative min-h-[calc(100dvh-76px)] overflow-hidden border-b border-[#ded9ce] bg-[#fffefa]">
-        <div className="mx-auto grid min-h-[calc(100dvh-76px)] max-w-[1600px] items-center px-5 py-8 sm:px-8 lg:grid-cols-[1.08fr_.92fr] lg:px-12 lg:py-6 xl:px-16">
-          <div className="rise relative z-10">
-            <div className="mb-7 flex items-center gap-3 text-[11px] font-bold uppercase tracking-[0.22em] text-[#74738a]">
-              <span className="h-px w-10 bg-[#17172d]" />
-              Pune · Maharashtra · India
-            </div>
+      <section className="relative flex min-h-[calc(100dvh-76px)] items-center overflow-hidden bg-[#090914]">
+        <img
+          src="/images/hero-workspace.png"
+          alt="Mindfull creative studio workspace"
+          className="absolute inset-0 h-full w-full object-cover object-center"
+        />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#090914]/80 via-[#090914]/35 to-transparent" />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#090914]/35 via-transparent to-[#090914]/15" />
 
-            <h1 className="max-w-5xl text-[clamp(3.6rem,7.4vw,8.5rem)] leading-[0.82] font-black tracking-[-0.075em] text-[#17172d]">
-              <span className="block">WE MAKE</span>
-              <span className="block font-serif font-semibold italic tracking-[-0.06em] text-[#17172d]">brands move.</span>
+        <div className="relative z-10 mx-auto w-full max-w-[1600px] px-5 py-16 sm:px-8 lg:px-12 xl:px-16">
+          <div className="rise max-w-3xl">
+            <h1 className="text-white">
+              <span className="block text-[clamp(3.1rem,6vw,5.4rem)] leading-[0.95] font-black tracking-[-0.04em]">
+                WE MAKE
+              </span>
+              <span className="mt-0.5 block font-serif text-[clamp(3.2rem,6.2vw,5.6rem)] leading-[0.95] font-bold italic tracking-[-0.03em]">
+                brands move.
+              </span>
             </h1>
 
-            <div className="mt-8 flex flex-col items-start gap-7 sm:flex-row sm:items-end">
-              <p className="max-w-md text-base leading-relaxed text-[#626174] sm:text-lg">
-                Strategy, identity and digital experiences for businesses ready to be remembered.
-              </p>
-              <Link
-                to="/contact"
-                className="inline-flex shrink-0 items-center justify-center rounded-full bg-[#17172d] px-7 py-3.5 text-sm font-bold text-white transition-all duration-300 hover:bg-[#ff805f] hover:text-[#17172d]"
-              >
-                Start a project
-              </Link>
-            </div>
+            <div className="mt-5 h-[2.5px] w-44 rounded-full bg-gradient-to-r from-[#8b5cf6] via-[#a855f7] to-transparent" />
 
-            <div className="mt-10 flex gap-8 text-xs font-bold uppercase tracking-[0.14em] text-[#74738a]">
-              <span>150+ clients</span>
-              <span>200+ projects</span>
-              <span className="hidden sm:inline">12+ years</span>
-            </div>
-          </div>
-
-          <div className="rise rise-delay relative hidden h-[500px] items-center justify-center lg:flex xl:h-[560px]">
-            <div className="hero-orbit absolute h-[470px] w-[470px] rounded-full border border-dashed border-[#b8b5aa] xl:h-[530px] xl:w-[530px]" />
-            <div className="hero-orbit-reverse absolute h-[390px] w-[390px] rounded-full border border-[#ded9ce] xl:h-[440px] xl:w-[440px]" />
-
-            <div className="hero-art relative h-[360px] w-[360px] overflow-hidden rounded-full bg-[#17172d] shadow-[0_30px_80px_rgba(23,23,45,0.16)] xl:h-[410px] xl:w-[410px]">
-              <img
-                src="/images/campaign.jpg"
-                alt="Creative team planning a brand campaign"
-                className="h-full w-full object-cover"
-              />
-              <div className="absolute inset-0 rounded-full bg-[#17172d]/10" />
-              <div className="absolute right-8 bottom-14 left-8 text-white">
-                <p className="text-[10px] font-bold uppercase tracking-[0.24em]">Mindfull creative studio</p>
-                <p className="mt-2 font-serif text-2xl leading-tight italic">Ideas with a job to do.</p>
-              </div>
-            </div>
-
-            <div className="absolute top-10 right-2 rounded-full bg-[#ff805f] px-5 py-3 text-xs font-black uppercase tracking-[0.12em] text-[#17172d]">
-              Brand + growth
-            </div>
-            <div className="absolute bottom-12 left-2 rounded-full border border-[#ded9ce] bg-white px-5 py-3 text-xs font-bold uppercase tracking-[0.12em] text-[#17172d] shadow-sm">
-              Built in Pune
-            </div>
+            <p className="mt-4 max-w-[440px] text-[15px] leading-[1.6] text-white/90 sm:text-[17px]">
+              Strategy, identity and digital experiences for businesses ready to be remembered.
+            </p>
           </div>
         </div>
-
-        <Link
-          to="/contact"
-          className="absolute right-0 bottom-20 hidden -translate-y-1/2 rotate-90 items-center gap-3 border-l border-[#ded9ce] bg-[#fffefa] px-5 py-3 text-[10px] font-bold uppercase tracking-[0.22em] text-[#17172d] lg:flex"
-        >
-          Start a conversation
-        </Link>
       </section>
 
       <section className="overflow-hidden border-b border-[#ded9ce] bg-[#17172d] py-4 text-white" aria-label="Capabilities ticker">
@@ -217,9 +181,8 @@ export default function Home() {
                 {[...clientLogos, ...clientLogos].map((client, idx) => (
                   <li key={`${copy}-${client.name}-${idx}`}>
                     <div
-                      className={`flex h-22 w-56 items-center justify-center rounded-2xl border px-6 py-3 shadow-xs transition-all duration-200 hover:border-slate-400 ${
-                        client.darkSurface ? "border-[#17172d] bg-[#17172d]" : "border-slate-200 bg-white"
-                      }`}
+                      className={`flex h-22 w-56 items-center justify-center rounded-2xl border px-6 py-3 shadow-xs transition-all duration-200 hover:border-slate-400 ${client.darkSurface ? "border-[#17172d] bg-[#17172d]" : "border-slate-200 bg-white"
+                        }`}
                     >
                       <img
                         src={client.logo}
@@ -236,75 +199,232 @@ export default function Home() {
       </section>
 
       {/* Selected Work Showcase */}
-      <section className="border-t border-[#ded9ce] bg-[#f7f5ef] py-20 md:py-24" aria-labelledby="work-heading">
-        <div className="mx-auto max-w-[1600px] px-5 sm:px-8 lg:px-12 xl:px-16">
-          <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-            <div>
-              <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#74738a]">Selected work</p>
-              <h2 id="work-heading" className="mt-5 max-w-4xl text-5xl font-black leading-[0.92] tracking-[-0.055em] text-[#17172d] sm:text-6xl md:text-7xl">
-                Built to make <span className="font-serif font-semibold italic">a mark.</span>
-              </h2>
-            </div>
-            <Link
-              to="/work"
-              className="group inline-flex items-center gap-3 border-b border-[#17172d] pb-2 text-sm font-bold"
+      <section className="relative overflow-hidden border-t border-[#e9e6f2] bg-[#fbfbfe] py-20 md:py-24" aria-labelledby="work-heading">
+        {/* Subtle decorative corner arcs */}
+        <svg
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-12 -right-12 h-64 w-64 text-[#ede9fe]"
+          viewBox="0 0 240 240"
+          fill="none"
+        >
+          <circle cx="140" cy="100" r="115" stroke="currentColor" strokeWidth="1.5" />
+        </svg>
+        <svg
+          aria-hidden="true"
+          className="pointer-events-none absolute -bottom-24 -right-6 h-72 w-72 text-[#ede9fe]"
+          viewBox="0 0 260 260"
+          fill="none"
+        >
+          <circle cx="130" cy="150" r="120" stroke="currentColor" strokeWidth="1.5" />
+        </svg>
+
+        <div className="relative z-10 mx-auto max-w-[1600px] px-5 sm:px-8 lg:px-12 xl:px-16">
+          {/* Header */}
+          <div className="text-center">
+            <span className="inline-flex items-center rounded-full bg-[#f3edff] px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.18em] text-[#7c3aed]">
+              OUR WORK
+            </span>
+            <h2
+              id="work-heading"
+              className="mt-4 text-4xl font-extrabold tracking-[-0.03em] text-[#111827] sm:text-5xl md:text-[54px]"
             >
-              <span>View full roster</span>
-            </Link>
+              Selected <span className="text-[#7c3aed]">work</span>
+            </h2>
+            <p className="mx-auto mt-3.5 max-w-xl text-[15px] leading-relaxed text-[#64748b]">
+              Ideas that made an impact. Explore some of our recent projects where strategy meets creativity.
+            </p>
           </div>
 
-          <div className="mt-12 grid gap-px overflow-hidden border border-[#ded9ce] bg-[#ded9ce] sm:grid-cols-2 lg:grid-cols-4">
-            {clients.map((client, index) => (
-              <article
-                key={client.name}
-                className="group flex flex-col justify-between overflow-hidden bg-[#fffdf8]"
-              >
-                <div>
-                  <div className="relative aspect-[16/10] overflow-hidden bg-[#17172d]">
-                    <img
-                      src={client.image}
-                      alt={client.imageAlt}
-                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#17172d]/70 via-transparent to-transparent" />
-                    <span className="absolute top-3 left-3 text-[11px] font-bold tracking-[0.16em] text-white">0{index + 1}</span>
-                    <span className="absolute top-3 right-3 rounded-full border border-white/30 bg-[#17172d]/50 px-2.5 py-1 text-[9px] font-bold uppercase tracking-[0.12em] text-white backdrop-blur-md">
-                      {client.industry}
-                    </span>
-                    <div className="absolute bottom-3 left-3 flex h-10 w-28 items-center justify-center rounded-full bg-white px-3 shadow-md">
-                      <img
-                        src={client.logo}
-                        alt={`${client.name} logo`}
-                        className="max-h-7 max-w-full object-contain"
-                      />
-                    </div>
-                  </div>
+          {/* Filter Pills */}
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-2.5">
+            {["All", "Branding", "Digital Marketing", "Web Development", "Graphic Design", "Performance Marketing"].map((filter) => {
+              const isActive = activeWorkFilter === filter
+              return (
+                <button
+                  key={filter}
+                  type="button"
+                  onClick={() => setActiveWorkFilter(filter)}
+                  className={`rounded-full px-5 py-2 text-[13px] font-medium transition-all ${isActive
+                      ? "bg-[#0a0a0c] text-white shadow-sm"
+                      : "border border-[#e2e8f0] bg-white text-[#1f2937] hover:border-[#cbd5e1] hover:bg-[#f8fafc]"
+                    }`}
+                >
+                  {filter}
+                </button>
+              )
+            })}
+          </div>
 
-                  <div className="p-5">
-                    <div className="flex items-center justify-between text-[10px] font-bold uppercase tracking-[0.14em] text-[#74738a]">
-                      <span>{client.place}</span>
-                      <span>{client.support}</span>
-                    </div>
-                    <h3 className="mt-2.5 text-lg font-extrabold tracking-[-0.025em] text-[#17172d]">
-                      {client.name}
-                    </h3>
-                    <p className="mt-2 line-clamp-3 text-xs leading-relaxed text-[#74738a]">
-                      {client.summary}
-                    </p>
-                    {client.url && (
-                      <a
-                        href={client.url}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="mt-4 inline-flex items-center text-xs font-semibold text-slate-900 transition-colors hover:text-slate-600"
-                      >
-                        <span>Visit Live Website</span>
-                      </a>
-                    )}
-                  </div>
+          {/* Asymmetric 2x2 Bento Grid */}
+          {(() => {
+            const workItems = [
+              {
+                id: "jubilee",
+                category: "Branding",
+                tags: ["Branding"],
+                layout: "overlay-bottom-left",
+                bg: "bg-[#09090d]",
+                border: "border border-[#1a1a24]",
+                image: "/images/work-jubilee-box.jpg",
+                alt: "Jubilee luxury packaging box brand identity",
+              },
+              {
+                id: "swastik-realty",
+                category: "Web Development",
+                tags: ["Web Development"],
+                title: "Swastik Realty Group",
+                subtitle: "Real Estate Developers Website",
+                url: "https://swastikrealtygroup.com/",
+                layout: "split-right-light",
+                bg: "bg-[#f3f1f6]",
+                border: "border border-[#eae7f0]",
+                gradient: "from-transparent via-[#f3f1f6]/40 to-[#f3f1f6]/95",
+                image: "/images/work-avm-laptop.jpg",
+                alt: "Swastik Realty Group website on laptop",
+              },
+              {
+                id: "nexus-group",
+                category: "Digital Marketing",
+                tags: ["Digital Marketing", "Performance Marketing"],
+                title: "Nexus Group",
+                subtitle: "Real Estate Brand Campaign",
+                layout: "split-right-light",
+                bg: "bg-[#fdf2ec]",
+                border: "border border-[#f6e4da]",
+                gradient: "from-transparent via-[#fdf2ec]/40 to-[#fdf2ec]/95",
+                image: "/images/work-nexus-phone.jpg",
+                alt: "Nexus Group real estate brand campaign on mobile",
+              },
+              {
+                id: "hidden-forest",
+                category: "Graphic Design",
+                tags: ["Graphic Design"],
+                title: "The Hidden Forest",
+                subtitle: "Brand Campaign",
+                layout: "split-right-dark",
+                bg: "bg-[#111114]",
+                border: "border border-[#1f1f26]",
+                gradient: "from-transparent via-[#111114]/45 to-[#111114]/95",
+                image: "/images/work-hidden-forest.jpg",
+                alt: "The Hidden Forest brand campaign poster",
+              },
+            ]
+
+            const visibleItems =
+              activeWorkFilter === "All"
+                ? workItems
+                : workItems.filter((item) => item.tags.includes(activeWorkFilter))
+
+            const renderCard = (item, heightClass = "h-[260px] sm:h-[295px]") => {
+              const cardClassName = `group relative block ${heightClass} overflow-hidden rounded-2xl ${item.bg} ${item.border} shadow-[0_4px_24px_rgba(15,23,42,0.04)] transition-transform duration-300 hover:-translate-y-0.5`
+              const cardContent = (
+                <>
+                  <img
+                    src={item.image}
+                    alt={item.alt}
+                    className="h-full w-full object-cover object-left transition-transform duration-500 group-hover:scale-[1.03]"
+                  />
+
+                  {item.layout === "overlay-bottom-left" ? (
+                    <>
+                      <div className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-[#07070a]/90 via-[#07070a]/30 to-transparent" />
+                      <div className="absolute inset-0 flex flex-col justify-end p-7 sm:p-8">
+                        <h3 className="max-w-[260px] text-[24px] leading-[1.15] font-bold tracking-[-0.02em] text-white sm:text-[28px]">
+                          Building
+                          <br />a stronger
+                          <br />
+                          brand <span className="text-[#8b5cf6]">identity</span>
+                        </h3>
+                        <div className="mt-4 flex items-center gap-2.5 text-[12px] font-medium text-[#cbd5e1]">
+                          <span className="h-[1.5px] w-5 bg-[#8b5cf6]" />
+                          <span>{item.category}</span>
+                        </div>
+                      </div>
+                    </>
+                  ) : (
+                    <>
+                      <div className={`pointer-events-none absolute inset-0 bg-gradient-to-r ${item.gradient}`} />
+                      <div className="absolute inset-y-0 right-0 flex w-[45%] flex-col justify-center pr-5 pl-2 sm:w-[43%] sm:pr-8">
+                        <h3
+                          className={`text-[19px] font-bold tracking-[-0.02em] sm:text-[22px] ${item.layout === "split-right-dark" ? "text-white" : "text-[#111827]"
+                            }`}
+                        >
+                          {item.title}
+                        </h3>
+                        <p
+                          className={`mt-1.5 text-[13.5px] leading-snug sm:text-[14px] ${item.layout === "split-right-dark" ? "text-[#cbd5e1]" : "text-[#4b5563]"
+                            }`}
+                        >
+                          {item.subtitle}
+                        </p>
+                        <div
+                          className={`mt-5 flex items-center gap-2.5 text-[12px] font-medium ${item.layout === "split-right-dark" ? "text-[#a78bfa]" : "text-[#7c3aed]"
+                            }`}
+                        >
+                          <span
+                            className={`h-[1.5px] w-5 ${item.layout === "split-right-dark" ? "bg-[#8b5cf6]" : "bg-[#7c3aed]"
+                              }`}
+                          />
+                          <span>{item.category}</span>
+                        </div>
+                      </div>
+                    </>
+                  )}
+                </>
+              )
+
+              if (item.url) {
+                return (
+                  <a
+                    key={item.id}
+                    href={item.url}
+                    target="_blank"
+                    rel="noreferrer"
+                    className={cardClassName}
+                  >
+                    {cardContent}
+                  </a>
+                )
+              }
+
+              return (
+                <Link key={item.id} to="/work" className={cardClassName}>
+                  {cardContent}
+                </Link>
+              )
+            }
+
+            if (activeWorkFilter !== "All") {
+              return (
+                <div className="mt-9 grid gap-4 md:grid-cols-2">
+                  {visibleItems.map((item) => renderCard(item, "h-[260px] sm:h-[290px]"))}
                 </div>
-              </article>
-            ))}
+              )
+            }
+
+            return (
+              <div className="mt-9 space-y-4">
+                <div className="grid gap-4 lg:grid-cols-[1.08fr_1.22fr]">
+                  {renderCard(workItems[0], "h-[280px] sm:h-[310px]")}
+                  {renderCard(workItems[1], "h-[280px] sm:h-[310px]")}
+                </div>
+                <div className="grid gap-4 lg:grid-cols-[0.94fr_1.36fr]">
+                  {renderCard(workItems[2], "h-[245px] sm:h-[265px]")}
+                  {renderCard(workItems[3], "h-[245px] sm:h-[265px]")}
+                </div>
+              </div>
+            )
+          })()}
+
+          {/* Bottom CTA */}
+          <div className="mt-10 flex justify-center">
+            <Link
+              to="/work"
+              className="inline-flex items-center gap-2 rounded-full border border-[#cbd5e1] bg-white px-6 py-2.5 text-[13.5px] font-semibold text-[#111827] shadow-xs transition-all hover:border-[#111827] hover:bg-[#f8fafc]"
+            >
+              <span>View all work</span>
+              <span aria-hidden="true">→</span>
+            </Link>
           </div>
         </div>
       </section>
@@ -327,113 +447,146 @@ export default function Home() {
       </section>
 
       {/* Process Section ("How We Work") */}
-      <section className="bg-[#fffdf8] py-20 md:py-28" aria-labelledby="process-heading">
-        <div className="mx-auto max-w-[1600px] px-5 sm:px-8 lg:px-12 xl:px-16">
-          <div className="grid items-center gap-10 lg:grid-cols-[0.34fr_0.66fr] lg:gap-12">
+      <section className="relative overflow-hidden bg-[#fbfbfe] py-20 md:py-28" aria-labelledby="process-heading">
+        {/* Soft corner lavender shapes */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-28 -left-24 h-72 w-72 rounded-full bg-[#efeafd]/90"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -bottom-32 -left-20 h-80 w-80 rounded-full bg-[#efeafd]/85"
+        />
+
+        <div className="relative z-10 mx-auto max-w-[1600px] px-5 sm:px-8 lg:px-12 xl:px-16">
+          <div className="grid items-center gap-10 lg:grid-cols-[0.35fr_0.65fr] lg:gap-12">
             {/* Left Column: Heading & CTA */}
             <div>
-              <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#74738a]">
-                The process
-              </p>
+              <div className="flex items-center gap-3">
+                <span className="h-[1.5px] w-7 bg-[#6d28d9]" />
+                <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#475569]">
+                  The process
+                </p>
+              </div>
               <h2
                 id="process-heading"
-                className="mt-4 text-4xl font-black leading-[1.02] tracking-[-0.04em] text-[#17172d] sm:text-5xl"
+                className="mt-4 text-4xl font-extrabold leading-[1.06] tracking-[-0.03em] text-[#0f172a] sm:text-5xl"
               >
                 Calm thinking.{" "}
-                <span className="font-serif font-semibold italic">Bold execution.</span>
+                <span className="font-serif font-bold italic text-[#6d28d9]">Bold execution.</span>
               </h2>
-              <p className="mt-4 max-w-sm text-sm leading-relaxed text-[#626174] sm:text-base">
+              <p className="mt-4 max-w-sm text-sm leading-relaxed text-[#64748b] sm:text-[15px]">
                 Ask better questions. Find sharper answers. Make better work. Repeat.
               </p>
               <Link
                 to="/about"
-                className="group mt-7 inline-flex items-center gap-2.5 rounded-full border border-[#17172d] px-5 py-2.5 text-[11px] font-bold uppercase tracking-[0.16em] text-[#17172d] transition-colors hover:bg-[#17172d] hover:text-white"
+                className="mt-7 inline-flex items-center gap-2.5 rounded-full border border-[#0f172a] bg-white px-6 py-2.5 text-[11px] font-bold uppercase tracking-[0.14em] text-[#0f172a] transition-colors hover:bg-[#0f172a] hover:text-white"
               >
                 <span>Explore more</span>
+                <span aria-hidden="true">→</span>
               </Link>
             </div>
 
             {/* Right Column: Dark Interactive Process Showcase */}
-            <div className="bg-[#111116] px-6 py-12 sm:px-8 sm:py-16 lg:px-10 lg:py-20">
-              <div className="grid grid-cols-1 items-center gap-4 sm:grid-cols-2 lg:grid-cols-4">
-                {process.map((item, idx) => {
-                  const isActive = activeProcess === idx
+            <div className="relative">
+              {/* Decorative lavender glow & concentric ring behind panel */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -top-10 right-12 h-64 w-64 rounded-full bg-[#d8c7fe]/60 blur-2xl"
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -top-16 right-4 hidden h-72 w-72 rounded-full border border-[#e5dcfb] lg:block"
+              >
+                <span className="absolute top-6 right-9 h-2.5 w-2.5 rounded-full bg-[#6d28d9]" />
+              </div>
 
-                  return (
-                    <button
-                      key={item.step}
-                      type="button"
-                      onClick={() => setActiveProcess(idx)}
-                      onMouseEnter={() => setActiveProcess(idx)}
-                      className={`group flex flex-col items-center justify-center text-center transition-colors duration-300 ${
-                        isActive
-                          ? "h-[310px] bg-[#ff805f] p-6 text-[#17172d] shadow-xl"
-                          : "h-[195px] bg-[#1c1c24] p-5 text-white hover:bg-[#252530]"
-                      }`}
-                    >
-                      {/* Minimalist Animated Geometric Graphic */}
-                      <div className="flex h-28 w-full items-center justify-center">
-                        {idx === 0 && (
-                          <svg viewBox="0 0 80 80" className="h-20 w-20" fill="none">
-                            <g className="process-spin-slow">
-                              <circle cx="40" cy="40" r="24" stroke="currentColor" strokeWidth="1.2" strokeDasharray="3 3" opacity="0.7" />
-                              <circle cx="24" cy="28" r="2.5" fill="currentColor" />
-                              <circle cx="56" cy="52" r="2.5" fill="currentColor" />
-                            </g>
-                            <circle cx="40" cy="40" r="14" stroke="currentColor" strokeWidth="1.2" opacity="0.9" className="process-pulse" />
-                            <circle cx="40" cy="40" r="4" fill="currentColor" />
-                          </svg>
-                        )}
-                        {idx === 1 && (
-                          <svg viewBox="0 0 80 80" className="h-20 w-20" fill="none">
-                            <line x1="16" y1="24" x2="64" y2="24" stroke="currentColor" strokeWidth="1.4" strokeDasharray="2 4" opacity="0.6" />
-                            <line x1="16" y1="36" x2="64" y2="36" stroke="currentColor" strokeWidth="1.4" strokeDasharray="2 4" opacity="0.6" />
-                            <line x1="16" y1="48" x2="64" y2="48" stroke="currentColor" strokeWidth="1.4" strokeDasharray="2 4" opacity="0.6" />
-                            <line x1="16" y1="60" x2="64" y2="60" stroke="currentColor" strokeWidth="1.4" strokeDasharray="2 4" opacity="0.6" />
-                            <circle cx="32" cy="24" r="3.5" fill={isActive ? "#17172d" : "#ff805f"} className="process-slide-a" />
-                            <circle cx="50" cy="36" r="3.5" fill={isActive ? "#17172d" : "#ff805f"} className="process-slide-b" />
-                            <circle cx="26" cy="48" r="3.5" fill={isActive ? "#17172d" : "#ff805f"} className="process-slide-a" />
-                            <circle cx="56" cy="60" r="3.5" fill={isActive ? "#17172d" : "#ff805f"} className="process-slide-b" />
-                          </svg>
-                        )}
-                        {idx === 2 && (
-                          <svg viewBox="0 0 80 80" className="h-20 w-20" fill="none">
-                            <path d="M16 58 C24 22, 56 22, 64 58" stroke="currentColor" strokeWidth="1.5" opacity="0.85" />
-                            <g className="process-slide-a">
-                              <line x1="26" y1="26" x2="54" y2="26" stroke="currentColor" strokeWidth="1.2" opacity="0.6" />
-                              <circle cx="40" cy="26" r="5" fill={isActive ? "#17172d" : "#ff805f"} />
-                            </g>
-                            <circle cx="16" cy="58" r="3" fill="currentColor" />
-                            <circle cx="64" cy="58" r="3" fill="currentColor" />
-                          </svg>
-                        )}
-                        {idx === 3 && (
-                          <svg viewBox="0 0 80 80" className="h-20 w-20" fill="none">
-                            <circle cx="40" cy="40" r="24" stroke="currentColor" strokeWidth="1.2" opacity="0.5" className="process-pulse" />
-                            <circle cx="40" cy="40" r="15" stroke="currentColor" strokeWidth="1.2" opacity="0.75" />
-                            <circle cx="40" cy="40" r="6" fill={isActive ? "#17172d" : "#ff805f"} />
-                            <g className="process-spin-reverse">
-                              <circle cx="40" cy="16" r="3.5" fill={isActive ? "#17172d" : "#ff805f"} />
-                              <circle cx="62" cy="44" r="3" fill={isActive ? "#17172d" : "#ff805f"} />
-                            </g>
-                          </svg>
-                        )}
-                      </div>
+              <div className="relative rounded-2xl bg-[#0a0916] p-4 shadow-[0_24px_64px_rgba(109,40,217,0.18)] sm:p-5">
+                <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 xl:grid-cols-4">
+                  {process.map((item, idx) => {
+                    const isActive = activeProcess === idx
 
-                      {/* Step Title & Description */}
-                      <div className="mt-4">
-                        <h3 className="text-xs font-extrabold uppercase tracking-[0.16em]">
-                          {item.title}
-                        </h3>
-                        {isActive && (
-                          <p className="mt-2.5 text-xs leading-relaxed text-[#17172d]/85">
+                    return (
+                      <button
+                        key={item.step}
+                        type="button"
+                        onClick={() => setActiveProcess(idx)}
+                        onMouseEnter={() => setActiveProcess(idx)}
+                        className={`group flex min-h-[265px] flex-col items-center justify-between rounded-xl px-5 py-6 text-center transition-all duration-300 ${
+                          isActive
+                            ? "bg-gradient-to-b from-[#e1d0ff] via-[#efe5ff] to-[#faf7ff] text-[#0f172a] shadow-lg"
+                            : "border border-white/10 bg-[#151326]/90 text-white hover:border-[#7c3aed]/50"
+                        }`}
+                      >
+                        {/* Top Content: Icon, Title & Description */}
+                        <div className="flex flex-col items-center">
+                          <div
+                            className={`flex h-13 w-13 items-center justify-center rounded-full transition-colors ${
+                              isActive
+                                ? "bg-gradient-to-b from-[#d3bdfd] to-[#f1e8ff] text-[#6d28d9] shadow-inner"
+                                : "text-[#7c3aed]"
+                            }`}
+                          >
+                            {idx === 0 && (
+                              <svg viewBox="0 0 24 24" className="h-6 w-6" fill="currentColor" aria-hidden="true">
+                                <path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z" opacity="0.2" />
+                                <path d="M16.24 7.76l-2.12 6.36-6.36 2.12 2.12-6.36 6.36-2.12z" />
+                              </svg>
+                            )}
+                            {idx === 1 && (
+                              <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true">
+                                <rect x="4" y="4" width="10" height="10" rx="2" />
+                                <rect x="10" y="10" width="10" height="10" rx="2" />
+                              </svg>
+                            )}
+                            {idx === 2 && (
+                              <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                                <path d="M18.5 3.5a2.12 2.12 0 0 1 3 3L11 17l-4 1 1-4 10.5-10.5z" />
+                                <path d="M7 18c-1.5 0-2.5 1-2.5 2.5 0 .5-.5 1-1.5 1.5 2 0 4.5-.5 5.5-2" />
+                              </svg>
+                            )}
+                            {idx === 3 && (
+                              <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                                <path d="M4 20V14h3v6H4zM10.5 20V10h3v10h-3zM17 20V6h3v14h-3z" />
+                                <path d="M4 11l6-4 4 2 6-5" />
+                                <path d="M17 4h3v3" />
+                              </svg>
+                            )}
+                          </div>
+
+                          <h3
+                            className={`mt-4 text-xs font-extrabold uppercase tracking-[0.14em] ${
+                              isActive ? "text-[#0f172a]" : "text-white"
+                            }`}
+                          >
+                            {item.title}
+                          </h3>
+
+                          <p
+                            className={`mt-2.5 text-[12px] leading-relaxed ${
+                              isActive ? "text-[#334155]" : "text-[#94a3b8]"
+                            }`}
+                          >
                             {item.text}
                           </p>
-                        )}
-                      </div>
-                    </button>
-                  )
-                })}
+                        </div>
+
+                        {/* Bottom Progress Bar (no step numbers) */}
+                        <div
+                          className={`mt-6 h-[2px] w-full overflow-hidden rounded-full ${
+                            isActive ? "bg-[#cbd5e1]" : "bg-white/10"
+                          }`}
+                        >
+                          <div
+                            className={`h-full rounded-full transition-all duration-300 ${
+                              isActive ? "w-1/3 bg-[#6d28d9]" : "w-1/4 bg-[#6d28d9]/65"
+                            }`}
+                          />
+                        </div>
+                      </button>
+                    )
+                  })}
+                </div>
               </div>
             </div>
           </div>

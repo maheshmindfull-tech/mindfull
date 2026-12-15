@@ -8,10 +8,10 @@
   --color-ink: #17172d;
   --color-ink-soft: #36364d;
   --color-muted: #74738a;
-  --color-cream: #f7f5ef;
-  --color-paper: #fffdf8;
-  --color-sand: #eeeae1;
-  --color-line: #ded9ce;
+  --color-cream: #fbfbfe;
+  --color-paper: #ffffff;
+  --color-sand: #efeafd;
+  --color-line: #e9e6f2;
 
   --color-brand-navy: #17172d;
   --color-brand-blue: #17172d;
@@ -62,7 +62,12 @@ html {
 
 body {
   margin: 0;
-  background-color: var(--color-cream);
+  background-color: #fbfbfe;
+  background-image: url("/images/theme-bg.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
   color: var(--color-ink);
   font-family: var(--font-sans);
   text-rendering: optimizeLegibility;
@@ -95,6 +100,22 @@ body {
     linear-gradient(rgba(23, 23, 45, 0.045) 1px, transparent 1px),
     linear-gradient(90deg, rgba(23, 23, 45, 0.045) 1px, transparent 1px);
   background-size: 32px 32px;
+}
+
+/* Seamless Lavender Orbital Theme: light sections inherit the fixed body canvas with no hard section dividers */
+main > div > section:not(.bg-\[\#090914\]):not(.bg-\[\#17172d\]):not(.bg-\[\#111116\]):not(.bg-slate-950),
+main > section:not(.bg-\[\#090914\]):not(.bg-\[\#17172d\]):not(.bg-\[\#111116\]):not(.bg-slate-950),
+section.bg-\[\#fffdf8\],
+section.bg-\[\#f7f5ef\],
+section.bg-\[\#fffefa\],
+section.bg-\[\#fbfbfe\],
+section.bg-white,
+section.bg-slate-50,
+section.bg-slate-100 {
+  background-color: transparent !important;
+  background-image: none !important;
+  border-top-width: 0 !important;
+  border-bottom-width: 0 !important;
 }
 
 .eyebrow-pill {
