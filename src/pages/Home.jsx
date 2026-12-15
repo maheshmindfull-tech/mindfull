@@ -283,17 +283,16 @@ export default function Home() {
                 alt: "Swastik Realty Group website on laptop",
               },
               {
-                id: "nexus-group",
+                id: "tlwc",
                 category: "Digital Marketing",
                 tags: ["Digital Marketing", "Performance Marketing"],
-                title: "Nexus Group",
-                subtitle: "Real Estate Brand Campaign",
-                layout: "split-right-light",
+                title: "TLWC",
+                subtitle: "Salon & Medspa Brand Campaign",
+                url: "https://tlwccanada.ca/",
+                layout: "phone-mockup",
                 bg: "bg-[#fdf2ec]",
                 border: "border border-[#f6e4da]",
-                gradient: "from-transparent via-[#fdf2ec]/40 to-[#fdf2ec]/95",
-                image: "/images/work-nexus-phone.jpg",
-                alt: "Nexus Group real estate brand campaign on mobile",
+                alt: "TLWC salon and medspa brand campaign on mobile",
               },
               {
                 id: "hidden-forest",
@@ -319,13 +318,57 @@ export default function Home() {
               const cardClassName = `group relative block ${heightClass} overflow-hidden rounded-2xl ${item.bg} ${item.border} shadow-[0_4px_24px_rgba(15,23,42,0.04)] transition-transform duration-300 hover:-translate-y-0.5`
               const cardContent = (
                 <>
-                  <img
-                    src={item.image}
-                    alt={item.alt}
-                    className="h-full w-full object-cover object-left transition-transform duration-500 group-hover:scale-[1.03]"
-                  />
+                  {item.layout !== "phone-mockup" && (
+                    <img
+                      src={item.image}
+                      alt={item.alt}
+                      className="h-full w-full object-cover object-left transition-transform duration-500 group-hover:scale-[1.03]"
+                    />
+                  )}
 
-                  {item.layout === "overlay-bottom-left" ? (
+                  {item.layout === "phone-mockup" ? (
+                    <div className="relative flex h-full w-full items-center justify-between px-4 sm:px-6">
+                      {/* Angled iPhone Mockup */}
+                      <div className="relative flex h-full w-[48%] items-end justify-center pt-5">
+                        <div className="relative h-[230px] w-[132px] -rotate-3 overflow-hidden rounded-t-[26px] border-[5px] border-b-0 border-[#1c1c22] bg-white shadow-[0_18px_40px_rgba(23,23,45,0.2)] transition-transform duration-500 group-hover:scale-[1.03] sm:h-[250px] sm:w-[144px]">
+                          {/* Notch */}
+                          <div className="mx-auto mt-1.5 h-2.5 w-12 rounded-full bg-[#1c1c22]" />
+                          {/* Screen Header */}
+                          <div className="flex items-center justify-between border-b border-slate-100 px-2.5 py-2">
+                            <img src="/clients/tlwc-canada.png" alt="TLWC logo" className="h-5 w-auto object-contain" />
+                            <span className="text-[7px] font-semibold uppercase tracking-wider text-slate-400">Medspa</span>
+                          </div>
+                          {/* Screen Body */}
+                          <div className="px-2.5 pt-2">
+                            <p className="text-[9.5px] leading-[1.2] font-bold tracking-tight text-[#111827]">
+                              Luxury Hair, Skin &amp; Medspa Care
+                            </p>
+                            <div className="mt-2 h-24 w-full overflow-hidden rounded-lg bg-gradient-to-br from-[#f6dfd3] via-[#e7c4b0] to-[#c9977d] p-2">
+                              <img
+                                src="/images/services/branding.jpg"
+                                alt={item.alt}
+                                className="h-full w-full rounded object-cover opacity-90"
+                              />
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+
+                      {/* Right Content */}
+                      <div className="flex w-[48%] flex-col justify-center pr-2 sm:pr-4">
+                        <h3 className="text-[19px] font-bold tracking-[-0.02em] text-[#111827] sm:text-[22px]">
+                          {item.title}
+                        </h3>
+                        <p className="mt-1.5 text-[13.5px] leading-snug text-[#4b5563] sm:text-[14px]">
+                          {item.subtitle}
+                        </p>
+                        <div className="mt-5 flex items-center gap-2.5 text-[12px] font-medium text-[#7c3aed]">
+                          <span className="h-[1.5px] w-5 bg-[#7c3aed]" />
+                          <span>{item.category}</span>
+                        </div>
+                      </div>
+                    </div>
+                  ) : item.layout === "overlay-bottom-left" ? (
                     <>
                       <div className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-[#07070a]/90 via-[#07070a]/30 to-transparent" />
                       <div className="absolute inset-0 flex flex-col justify-end p-7 sm:p-8">
