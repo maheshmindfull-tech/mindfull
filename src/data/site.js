@@ -35,6 +35,7 @@ export const services = [
     index: "01",
     title: "Branding & identity",
     image: "/images/services/branding.jpg",
+    heroImage: "/images/services/hero-branding.jpg",
     imageAlt: "Colour studies and brand palettes spread across a desk",
     summary: "Names, logos, and visual systems people recognise before they read a word.",
     details:
@@ -71,6 +72,7 @@ export const services = [
     index: "02",
     title: "Digital marketing",
     image: "/images/services/digital-marketing.jpg",
+    heroImage: "/images/services/hero-digital-marketing.jpg",
     imageAlt: "A phone open on social apps used to keep a brand visible",
     summary: "A presence that stays visible, useful, and recognisably yours.",
     details:
@@ -107,6 +109,7 @@ export const services = [
     index: "03",
     title: "Performance marketing",
     image: "/images/services/performance.jpg",
+    heroImage: "/images/services/hero-performance.jpg",
     imageAlt: "Campaign charts and results on a laptop screen",
     summary: "Paid media aimed at quality leads, not empty attention.",
     details:
@@ -143,6 +146,7 @@ export const services = [
     index: "04",
     title: "Graphic design",
     image: "/images/services/graphic-design.jpg",
+    heroImage: "/images/services/hero-graphic-design.jpg",
     imageAlt: "A designer working with colour swatches, sketches, and a drawing tablet",
     summary: "Campaign art, social creatives, and print that look like they belong together.",
     details:
@@ -179,6 +183,7 @@ export const services = [
     index: "05",
     title: "Content writing",
     image: "/images/services/content-writing.jpg",
+    heroImage: "/images/services/hero-content-writing.jpg",
     imageAlt: "A pen writing across a page",
     summary: "Words that sound like the business, and give people a reason to respond.",
     details:
@@ -215,6 +220,7 @@ export const services = [
     index: "06",
     title: "Website development",
     image: "/images/services/websites.jpg",
+    heroImage: "/images/services/hero-websites.jpg",
     imageAlt: "A laptop with website code and a site open on the monitor behind it",
     summary: "Business websites that present the brand and make it easy to get in touch.",
     details:
@@ -251,6 +257,7 @@ export const services = [
     index: "07",
     title: "UI / UX design",
     image: "/images/services/ui-ux.jpg",
+    heroImage: "/images/services/hero-ui-ux.jpg",
     imageAlt: "Wireframes being drawn on a tablet",
     summary: "Interfaces arranged around how people browse, compare, and decide.",
     details:
@@ -287,6 +294,7 @@ export const services = [
     index: "08",
     title: "Collateral & advertising",
     image: "/images/services/collateral.jpg",
+    heroImage: "/images/services/hero-collateral.jpg",
     imageAlt: "A product photographed as a finished brand still",
     summary: "Print, presentations, and outdoor work that match the digital brand.",
     details:

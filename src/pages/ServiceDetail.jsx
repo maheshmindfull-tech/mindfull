@@ -36,6 +36,7 @@ export default function ServiceDetail() {
       <PageHeader
         eyebrow={`Service ${service.index}`}
         title={service.title}
+        backgroundImage={service.heroImage}
       >
         {service.summary}
       </PageHeader>
