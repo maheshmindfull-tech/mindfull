@@ -52,10 +52,10 @@ export default function Home() {
         <div className="relative z-10 mx-auto w-full max-w-[1600px] px-5 py-16 sm:px-8 lg:px-12 xl:px-16">
           <div className="rise max-w-3xl">
             <h1 className="text-white">
-              <span className="block text-[clamp(3.1rem,6vw,5.4rem)] leading-[0.95] font-black tracking-[-0.04em]">
+              <span className="block text-[clamp(2.35rem,6.2vw,5.4rem)] leading-[0.95] font-black tracking-[-0.04em]">
                 WE MAKE
               </span>
-              <span className="mt-0.5 block font-serif text-[clamp(3.2rem,6.2vw,5.6rem)] leading-[0.95] font-bold italic tracking-[-0.03em]">
+              <span className="mt-0.5 block font-serif text-[clamp(2.45rem,6.4vw,5.6rem)] leading-[0.95] font-bold italic tracking-[-0.03em]">
                 brands move.
               </span>
             </h1>
@@ -87,13 +87,13 @@ export default function Home() {
       {/* Figures Bar */}
       <section className="border-b border-[#ded9ce] bg-[#fffdf8] py-12" aria-label="Key Figures">
         <div className="mx-auto max-w-[1600px] px-5 sm:px-8 lg:px-12 xl:px-16">
-          <dl className="grid grid-cols-2 divide-x divide-[#ded9ce] md:grid-cols-4">
+          <dl className="grid grid-cols-2 gap-x-4 gap-y-8 md:grid-cols-4 md:gap-0 md:divide-x md:divide-[#ded9ce]">
             {stats.map((stat) => (
-              <div key={stat.label} className="px-5 first:pl-0 sm:px-8">
-                <dt className="font-serif text-4xl font-semibold leading-none tracking-tight text-[#17172d] sm:text-6xl">
+              <div key={stat.label} className="px-0 md:px-6 md:first:pl-0 xl:px-8">
+                <dt className="font-serif text-3xl font-semibold leading-none tracking-tight text-[#17172d] sm:text-5xl md:text-6xl">
                   {stat.value}
                 </dt>
-                <dd className="mt-3 text-[11px] font-bold uppercase tracking-[0.16em] text-[#74738a]">{stat.label}</dd>
+                <dd className="mt-2.5 text-[10px] font-bold uppercase tracking-[0.14em] text-[#74738a] sm:mt-3 sm:text-[11px] sm:tracking-[0.16em]">{stat.label}</dd>
               </div>
             ))}
           </dl>
@@ -106,7 +106,7 @@ export default function Home() {
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <div>
               <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#74738a]">Services</p>
-              <h2 id="services-heading" className="mt-5 max-w-3xl text-4xl font-black leading-[0.95] tracking-[-0.05em] text-[#17172d] sm:text-5xl md:text-6xl">
+              <h2 id="services-heading" className="mt-5 max-w-3xl text-3xl font-black leading-[0.95] tracking-[-0.04em] text-[#17172d] sm:text-5xl md:text-6xl">
                 Five disciplines. <span className="font-serif font-semibold italic">One brand</span> in motion.
               </h2>
             </div>
@@ -142,7 +142,7 @@ export default function Home() {
                     </h3>
                   </div>
 
-                  <div className={`service-showcase-panel grid gap-8 px-6 py-8 sm:px-10 md:grid-cols-2 md:items-center md:gap-12 lg:px-16 lg:py-12 ${isDark ? "bg-[#17172d] text-white" : "bg-[#eeeae1] text-[#17172d]"}`}>
+                  <div className={`service-showcase-panel grid gap-6 px-4 py-6 sm:px-10 sm:py-8 md:grid-cols-2 md:items-center md:gap-12 lg:px-16 lg:py-12 ${isDark ? "bg-[#17172d] text-white" : "bg-[#eeeae1] text-[#17172d]"}`}>
                     <p className={`max-w-xl text-sm font-medium leading-relaxed sm:text-base lg:text-lg ${isDark ? "text-white/85" : "text-[#4d4c60]"}`}>
                       {service.details}
                     </p>
@@ -181,7 +181,7 @@ export default function Home() {
                 {[...clientLogos, ...clientLogos].map((client, idx) => (
                   <li key={`${copy}-${client.name}-${idx}`}>
                     <div
-                      className={`flex h-22 w-56 items-center justify-center rounded-2xl border px-6 py-3 shadow-xs transition-all duration-200 hover:border-slate-400 ${client.darkSurface ? "border-[#17172d] bg-[#17172d]" : "border-slate-200 bg-white"
+                      className={`flex h-16 w-40 items-center justify-center rounded-2xl border px-4 py-2.5 shadow-xs transition-all duration-200 hover:border-slate-400 sm:h-22 sm:w-56 sm:px-6 sm:py-3 ${client.darkSurface ? "border-[#17172d] bg-[#17172d]" : "border-slate-200 bg-white"
                         }`}
                     >
                       <img
@@ -226,17 +226,17 @@ export default function Home() {
             </span>
             <h2
               id="work-heading"
-              className="mt-4 text-4xl font-extrabold tracking-[-0.03em] text-[#111827] sm:text-5xl md:text-[54px]"
+              className="mt-4 text-3xl font-extrabold tracking-[-0.03em] text-[#111827] sm:text-5xl md:text-[54px]"
             >
               Selected <span className="text-[#7c3aed]">work</span>
             </h2>
-            <p className="mx-auto mt-3.5 max-w-xl text-[15px] leading-relaxed text-[#64748b]">
+            <p className="mx-auto mt-3.5 max-w-xl text-sm leading-relaxed text-[#64748b] sm:text-[15px]">
               Ideas that made an impact. Explore some of our recent projects where strategy meets creativity.
             </p>
           </div>
 
           {/* Filter Pills */}
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-2.5">
+          <div className="mt-7 flex flex-wrap items-center justify-center gap-2 sm:mt-8 sm:gap-2.5">
             {["All", "Branding", "Digital Marketing", "Web Development", "Graphic Design", "Performance Marketing"].map((filter) => {
               const isActive = activeWorkFilter === filter
               return (
@@ -244,7 +244,7 @@ export default function Home() {
                   key={filter}
                   type="button"
                   onClick={() => setActiveWorkFilter(filter)}
-                  className={`rounded-full px-5 py-2 text-[13px] font-medium transition-all ${isActive
+                  className={`rounded-full px-3.5 py-1.5 text-xs font-medium transition-all sm:px-5 sm:py-2 sm:text-[13px] ${isActive
                       ? "bg-[#0a0a0c] text-white shadow-sm"
                       : "border border-[#e2e8f0] bg-white text-[#1f2937] hover:border-[#cbd5e1] hover:bg-[#f8fafc]"
                     }`}
@@ -314,36 +314,38 @@ export default function Home() {
                 ? workItems
                 : workItems.filter((item) => item.tags.includes(activeWorkFilter))
 
-            const renderCard = (item, heightClass = "h-[260px] sm:h-[295px]") => {
-              const cardClassName = `group relative block ${heightClass} overflow-hidden rounded-2xl ${item.bg} ${item.border} shadow-[0_4px_24px_rgba(15,23,42,0.04)] transition-transform duration-300 hover:-translate-y-0.5`
+            const renderCard = (item, heightClass = "sm:h-[295px]") => {
+              const isStackedMobile = item.layout === "split-right-light" || item.layout === "split-right-dark"
+              const mobileHeight = item.layout === "overlay-bottom-left" ? "h-[245px]" : item.layout === "phone-mockup" ? "min-h-[210px]" : "h-auto"
+              const cardClassName = `group relative ${isStackedMobile ? "flex flex-col sm:block" : "block"} ${mobileHeight} ${heightClass} overflow-hidden rounded-2xl ${item.bg} ${item.border} shadow-[0_4px_24px_rgba(15,23,42,0.04)] transition-transform duration-300 hover:-translate-y-0.5`
               const cardContent = (
                 <>
                   {item.layout !== "phone-mockup" && (
                     <img
                       src={item.image}
                       alt={item.alt}
-                      className="h-full w-full object-cover object-left transition-transform duration-500 group-hover:scale-[1.03]"
+                      className={`${isStackedMobile ? "h-44 w-full object-cover object-center sm:h-full sm:object-left" : "h-full w-full object-cover object-left"} transition-transform duration-500 group-hover:scale-[1.03]`}
                     />
                   )}
 
                   {item.layout === "phone-mockup" ? (
-                    <div className="relative flex h-full w-full items-center justify-between px-4 sm:px-6">
+                    <div className="relative flex h-full w-full items-center justify-between gap-2 px-3 py-4 sm:px-6 sm:py-0">
                       {/* Angled iPhone Mockup */}
-                      <div className="relative flex h-full w-[48%] items-end justify-center pt-5">
-                        <div className="relative h-[230px] w-[132px] -rotate-3 overflow-hidden rounded-t-[26px] border-[5px] border-b-0 border-[#1c1c22] bg-white shadow-[0_18px_40px_rgba(23,23,45,0.2)] transition-transform duration-500 group-hover:scale-[1.03] sm:h-[250px] sm:w-[144px]">
+                      <div className="relative flex h-full w-[46%] items-end justify-center pt-2 sm:w-[48%] sm:pt-5">
+                        <div className="relative h-[195px] w-[112px] -rotate-3 overflow-hidden rounded-t-[22px] border-[4px] border-b-0 border-[#1c1c22] bg-white shadow-[0_18px_40px_rgba(23,23,45,0.2)] transition-transform duration-500 group-hover:scale-[1.03] sm:h-[250px] sm:w-[144px] sm:rounded-t-[26px] sm:border-[5px] sm:border-b-0">
                           {/* Notch */}
-                          <div className="mx-auto mt-1.5 h-2.5 w-12 rounded-full bg-[#1c1c22]" />
+                          <div className="mx-auto mt-1.5 h-2 w-10 rounded-full bg-[#1c1c22] sm:h-2.5 sm:w-12" />
                           {/* Screen Header */}
-                          <div className="flex items-center justify-between border-b border-slate-100 px-2.5 py-2">
-                            <img src="/clients/tlwc-canada.png" alt="TLWC logo" className="h-5 w-auto object-contain" />
-                            <span className="text-[7px] font-semibold uppercase tracking-wider text-slate-400">Medspa</span>
+                          <div className="flex items-center justify-between border-b border-slate-100 px-2 py-1.5 sm:px-2.5 sm:py-2">
+                            <img src="/clients/tlwc-canada.png" alt="TLWC logo" className="h-4 w-auto object-contain sm:h-5" />
+                            <span className="text-[6px] font-semibold uppercase tracking-wider text-slate-400 sm:text-[7px]">Medspa</span>
                           </div>
                           {/* Screen Body */}
-                          <div className="px-2.5 pt-2">
-                            <p className="text-[9.5px] leading-[1.2] font-bold tracking-tight text-[#111827]">
+                          <div className="px-2 pt-1.5 sm:px-2.5 sm:pt-2">
+                            <p className="text-[8px] leading-[1.2] font-bold tracking-tight text-[#111827] sm:text-[9.5px]">
                               Luxury Hair, Skin &amp; Medspa Care
                             </p>
-                            <div className="mt-2 h-24 w-full overflow-hidden rounded-lg bg-gradient-to-br from-[#f6dfd3] via-[#e7c4b0] to-[#c9977d] p-2">
+                            <div className="mt-1.5 h-20 w-full overflow-hidden rounded-lg bg-gradient-to-br from-[#f6dfd3] via-[#e7c4b0] to-[#c9977d] p-1.5 sm:mt-2 sm:h-24 sm:p-2">
                               <img
                                 src="/images/services/branding.jpg"
                                 alt={item.alt}
@@ -355,15 +357,15 @@ export default function Home() {
                       </div>
 
                       {/* Right Content */}
-                      <div className="flex w-[48%] flex-col justify-center pr-2 sm:pr-4">
-                        <h3 className="text-[19px] font-bold tracking-[-0.02em] text-[#111827] sm:text-[22px]">
+                      <div className="flex w-[50%] flex-col justify-center pr-1 sm:w-[48%] sm:pr-4">
+                        <h3 className="text-[17px] font-bold tracking-[-0.02em] text-[#111827] sm:text-[22px]">
                           {item.title}
                         </h3>
-                        <p className="mt-1.5 text-[13.5px] leading-snug text-[#4b5563] sm:text-[14px]">
+                        <p className="mt-1 text-[12px] leading-snug text-[#4b5563] sm:mt-1.5 sm:text-[14px]">
                           {item.subtitle}
                         </p>
-                        <div className="mt-5 flex items-center gap-2.5 text-[12px] font-medium text-[#7c3aed]">
-                          <span className="h-[1.5px] w-5 bg-[#7c3aed]" />
+                        <div className="mt-3.5 flex items-center gap-2 text-[11px] font-medium text-[#7c3aed] sm:mt-5 sm:gap-2.5 sm:text-[12px]">
+                          <span className="h-[1.5px] w-4 bg-[#7c3aed] sm:w-5" />
                           <span>{item.category}</span>
                         </div>
                       </div>
@@ -371,41 +373,41 @@ export default function Home() {
                   ) : item.layout === "overlay-bottom-left" ? (
                     <>
                       <div className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-[#07070a]/90 via-[#07070a]/30 to-transparent" />
-                      <div className="absolute inset-0 flex flex-col justify-end p-7 sm:p-8">
-                        <h3 className="max-w-[260px] text-[24px] leading-[1.15] font-bold tracking-[-0.02em] text-white sm:text-[28px]">
+                      <div className="absolute inset-0 flex flex-col justify-end p-5 sm:p-8">
+                        <h3 className="max-w-[240px] text-[21px] leading-[1.15] font-bold tracking-[-0.02em] text-white sm:max-w-[260px] sm:text-[28px]">
                           Building
                           <br />a stronger
                           <br />
                           brand <span className="text-[#8b5cf6]">identity</span>
                         </h3>
-                        <div className="mt-4 flex items-center gap-2.5 text-[12px] font-medium text-[#cbd5e1]">
-                          <span className="h-[1.5px] w-5 bg-[#8b5cf6]" />
+                        <div className="mt-3.5 flex items-center gap-2 text-[11.5px] font-medium text-[#cbd5e1] sm:mt-4 sm:gap-2.5 sm:text-[12px]">
+                          <span className="h-[1.5px] w-4 bg-[#8b5cf6] sm:w-5" />
                           <span>{item.category}</span>
                         </div>
                       </div>
                     </>
                   ) : (
                     <>
-                      <div className={`pointer-events-none absolute inset-0 bg-gradient-to-r ${item.gradient}`} />
-                      <div className="absolute inset-y-0 right-0 flex w-[45%] flex-col justify-center pr-5 pl-2 sm:w-[43%] sm:pr-8">
+                      <div className={`pointer-events-none hidden sm:block sm:absolute sm:inset-0 sm:bg-gradient-to-r ${item.gradient}`} />
+                      <div className="flex flex-col justify-center p-5 sm:absolute sm:inset-y-0 sm:right-0 sm:w-[43%] sm:p-0 sm:pr-8 sm:pl-2">
                         <h3
-                          className={`text-[19px] font-bold tracking-[-0.02em] sm:text-[22px] ${item.layout === "split-right-dark" ? "text-white" : "text-[#111827]"
+                          className={`text-[18px] font-bold tracking-[-0.02em] sm:text-[22px] ${item.layout === "split-right-dark" ? "text-white" : "text-[#111827]"
                             }`}
                         >
                           {item.title}
                         </h3>
                         <p
-                          className={`mt-1.5 text-[13.5px] leading-snug sm:text-[14px] ${item.layout === "split-right-dark" ? "text-[#cbd5e1]" : "text-[#4b5563]"
+                          className={`mt-1 text-[13px] leading-snug sm:mt-1.5 sm:text-[14px] ${item.layout === "split-right-dark" ? "text-[#cbd5e1]" : "text-[#4b5563]"
                             }`}
                         >
                           {item.subtitle}
                         </p>
                         <div
-                          className={`mt-5 flex items-center gap-2.5 text-[12px] font-medium ${item.layout === "split-right-dark" ? "text-[#a78bfa]" : "text-[#7c3aed]"
+                          className={`mt-3.5 flex items-center gap-2 text-[11.5px] font-medium sm:mt-5 sm:gap-2.5 sm:text-[12px] ${item.layout === "split-right-dark" ? "text-[#a78bfa]" : "text-[#7c3aed]"
                             }`}
                         >
                           <span
-                            className={`h-[1.5px] w-5 ${item.layout === "split-right-dark" ? "bg-[#8b5cf6]" : "bg-[#7c3aed]"
+                            className={`h-[1.5px] w-4 sm:w-5 ${item.layout === "split-right-dark" ? "bg-[#8b5cf6]" : "bg-[#7c3aed]"
                               }`}
                           />
                           <span>{item.category}</span>
@@ -513,7 +515,7 @@ export default function Home() {
               </div>
               <h2
                 id="process-heading"
-                className="mt-4 text-4xl font-extrabold leading-[1.06] tracking-[-0.03em] text-[#0f172a] sm:text-5xl"
+                className="mt-4 text-3xl font-extrabold leading-[1.06] tracking-[-0.03em] text-[#0f172a] sm:text-5xl"
               >
                 Calm thinking.{" "}
                 <span className="font-serif font-bold italic text-[#6d28d9]">Bold execution.</span>
@@ -555,7 +557,7 @@ export default function Home() {
                         type="button"
                         onClick={() => setActiveProcess(idx)}
                         onMouseEnter={() => setActiveProcess(idx)}
-                        className={`group flex min-h-[265px] flex-col items-center justify-between rounded-xl px-5 py-6 text-center transition-all duration-300 ${
+                        className={`group flex min-h-[205px] flex-col items-center justify-between rounded-xl px-5 py-6 text-center transition-all duration-300 sm:min-h-[265px] ${
                           isActive
                             ? "bg-gradient-to-b from-[#e1d0ff] via-[#efe5ff] to-[#faf7ff] text-[#0f172a] shadow-lg"
                             : "border border-white/10 bg-[#151326]/90 text-white hover:border-[#7c3aed]/50"

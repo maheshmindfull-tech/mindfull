@@ -160,7 +160,7 @@ export default function Contact() {
 
           {/* Right: Project Inquiry Form */}
           <div className="lg:col-span-7">
-            <div className="rounded-3xl border border-slate-200 bg-white p-8 sm:p-10 shadow-xs">
+            <div className="rounded-3xl border border-slate-200 bg-white p-5 sm:p-10 shadow-xs">
               <span className="inline-flex items-center gap-2 rounded-[10px] border border-slate-200 bg-slate-100 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-slate-700">
                 Start a Conversation
               </span>

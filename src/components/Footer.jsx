@@ -17,13 +17,13 @@ export default function Footer() {
     <footer className="bg-[#fdfdfd] pt-10 pb-8 text-[#111118]">
       <div className="mx-auto max-w-[1600px] px-5 sm:px-8 lg:px-12 xl:px-16">
         {/* Dark Rounded "Get in Touch" Banner */}
-        <div className="relative overflow-hidden rounded-[24px] bg-[#0b0914] px-6 py-9 shadow-[0_20px_48px_-12px_rgba(11,9,20,0.42)] sm:px-10 sm:py-11 lg:px-14">
+        <div className="relative overflow-hidden rounded-[24px] bg-[#0b0914] px-5 py-7 shadow-[0_20px_48px_-12px_rgba(11,9,20,0.42)] sm:px-10 sm:py-11 lg:px-14">
           {/* Exact Ribbon Graphic from Reference */}
           <img
             src="/images/footer-ribbon.png"
             alt=""
             aria-hidden="true"
-            className="pointer-events-none absolute inset-y-0 left-0 h-full w-auto max-w-[46%] select-none object-cover object-left"
+            className="pointer-events-none absolute inset-y-0 left-0 h-full w-auto max-w-[46%] select-none object-cover object-left opacity-35 md:opacity-100"
           />
 
           <div className="relative z-10 flex flex-col items-start justify-between gap-6 md:flex-row md:items-center md:pl-[33%] lg:pl-[31%]">
@@ -37,7 +37,7 @@ export default function Footer() {
               </p>
             </div>
 
-            <div className="relative shrink-0 pt-2 md:pt-0">
+            <div className="relative w-full shrink-0 pt-2 sm:w-auto md:pt-0">
               {/* Looped Curved Arrow Accent above button */}
               <svg
                 viewBox="0 0 68 32"
@@ -63,7 +63,7 @@ export default function Footer() {
 
               <Link
                 to="/contact"
-                className="inline-flex items-center gap-2 rounded-full bg-white px-7 py-3.5 text-sm font-semibold text-[#0b0914] shadow-md transition-all hover:bg-slate-100 active:scale-[0.98]"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-white px-7 py-3.5 text-sm font-semibold text-[#0b0914] shadow-md transition-all hover:bg-slate-100 active:scale-[0.98] sm:w-auto"
               >
                 <span>Get in Touch</span>
                 <span aria-hidden="true">→</span>
@@ -126,7 +126,7 @@ export default function Footer() {
         </div>
 
         {/* Bottom Hairline & Copyright */}
-        <div className="flex flex-col items-center justify-between gap-3 border-t border-[#e5e5e8] pt-6 text-xs text-slate-600 sm:flex-row sm:text-sm">
+        <div className="flex flex-col items-center justify-between gap-3 border-t border-[#e5e5e8] pt-6 text-center text-xs text-slate-600 sm:flex-row sm:text-left sm:text-sm">
           <p className="font-medium text-[#111118]/80">Strategy · Creativity · Growth</p>
           <p className="text-[#111118]/75">© {year} Mindfull Creative Studio. All rights reserved.</p>
         </div>

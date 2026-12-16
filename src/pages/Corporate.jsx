@@ -369,7 +369,7 @@ export default function Corporate() {
             <span className="h-2 w-2 rounded-full bg-[#17172d]" />
             Mindfull Corporate
           </span>
-          <h1 className="mt-6 max-w-3xl font-serif text-5xl leading-[0.96] font-semibold tracking-[-0.04em] text-[#17172d] sm:text-6xl md:text-7xl lg:text-8xl">
+          <h1 className="mt-6 max-w-3xl font-serif text-4xl leading-[0.96] font-semibold tracking-[-0.04em] text-[#17172d] sm:text-6xl md:text-7xl lg:text-8xl">
             Corporate T-shirts & gifting catalog.
           </h1>
           <p className="mt-6 max-w-2xl text-lg leading-relaxed text-slate-700 md:text-xl">

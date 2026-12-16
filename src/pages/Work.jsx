@@ -67,7 +67,7 @@ export default function Work() {
         />
         <div className="relative z-10 w-full px-5 py-16 sm:px-8 md:py-24 lg:px-12 xl:px-16">
           <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#74738a]">Mindfull / Selected work</p>
-          <h1 className="mt-5 max-w-3xl text-6xl font-black leading-[0.88] tracking-[-0.06em] text-[#17172d] sm:text-7xl md:text-8xl">
+          <h1 className="mt-5 max-w-3xl text-4xl font-black leading-[0.92] tracking-[-0.05em] text-[#17172d] sm:text-7xl md:text-8xl">
             Work that <span className="font-serif font-semibold italic">moves.</span>
           </h1>
           <p className="mt-6 max-w-2xl text-lg leading-relaxed text-[#4d4c60] md:text-xl">
@@ -98,7 +98,7 @@ export default function Work() {
           })}
         </div>
 
-        <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3 xl:grid-cols-4" aria-live="polite">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3 xl:grid-cols-4" aria-live="polite">
           {visibleProjects.length === 0 ? (
             <p className="col-span-full py-12 text-center text-sm text-[#74738a]" role="status">
               No projects are currently tagged under this service.

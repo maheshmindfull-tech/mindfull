@@ -13,7 +13,7 @@ export default function Films() {
               </svg>
               Instagram Reel Showcase
             </span>
-            <h2 className="mt-4 max-w-3xl text-5xl font-black leading-[0.92] tracking-[-0.055em] text-[#17172d] md:text-7xl">
+            <h2 className="mt-4 max-w-3xl text-3xl font-black leading-[0.95] tracking-[-0.04em] text-[#17172d] sm:text-5xl md:text-7xl">
               Films from <span className="font-serif font-semibold italic">Mindfull.</span>
             </h2>
           </div>

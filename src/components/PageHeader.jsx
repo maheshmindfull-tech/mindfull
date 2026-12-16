@@ -10,7 +10,7 @@ export default function PageHeader({ eyebrow, title, backgroundImage, children }
             className="absolute inset-0 h-full w-full object-cover object-right"
           />
           <div
-            className="absolute inset-0 bg-gradient-to-r from-[#fffdf8]/95 via-[#fffdf8]/75 to-transparent lg:via-[#fffdf8]/45"
+            className="absolute inset-0 bg-gradient-to-r from-[#fffdf8]/95 via-[#fffdf8]/85 to-[#fffdf8]/55 sm:via-[#fffdf8]/75 sm:to-transparent lg:via-[#fffdf8]/45"
             aria-hidden="true"
           />
         </>
@@ -22,7 +22,7 @@ export default function PageHeader({ eyebrow, title, backgroundImage, children }
             {eyebrow}
           </span>
         )}
-        <h1 className="mt-6 max-w-3xl font-serif text-5xl leading-[0.98] font-semibold tracking-[-0.04em] text-[#17172d] sm:text-6xl md:text-7xl">
+        <h1 className="mt-6 max-w-3xl font-serif text-4xl leading-[0.98] font-semibold tracking-[-0.04em] text-[#17172d] sm:text-6xl md:text-7xl">
           {title}
         </h1>
         {children ? (
